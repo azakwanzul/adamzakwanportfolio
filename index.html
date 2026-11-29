@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Adam Zakwan Zulkifli</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="description" content="Adam Zakwan Zulkifli: CS, Economics and Psychology at Boston University. A hand-drawn wayang kulit story from Kota Bharu to Boston.">
@@ -36,7 +36,7 @@ body{background:var(--paper);color:var(--ink);font:19px/1.45 'Patrick Hand',curs
 #head b{display:block;font:700 clamp(40px,8vw,72px)/1 'Caveat',cursive;text-wrap:balance}
 #head b::after{content:"";display:block;height:4px;margin:2px auto 0;width:70%;background:var(--red);border-radius:50% 40% 60% 50%;transform:rotate(-1deg)}
 #head span{display:block;font-size:19px;margin-top:6px}
-#crumbs{position:fixed;z-index:5;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;font-size:17px;color:var(--ink)}
+#crumbs{position:fixed;z-index:5;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;font-size:17px;color:var(--ink)}
 #dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
 #dots button::before{content:"";width:11px;height:11px;border:2px solid var(--ink);border-radius:50% 45% 55% 50%;background:var(--paper);transition:transform .2s}
 #dots button.on::before{background:var(--red);transform:scale(1.25)}
@@ -78,6 +78,10 @@ body{background:var(--paper);color:var(--ink);font:19px/1.45 'Patrick Hand',curs
 #text section{margin-top:16px}
 #text h3{font:30px/1.05 'Caveat',cursive;margin:10px 0 0}
 a{color:var(--red)}
+#cap{bottom:calc(58px + env(safe-area-inset-bottom))}
+#head{top:calc(9vh + env(safe-area-inset-top))}
+@media(max-height:520px) and (orientation:landscape){#head{top:calc(8px + env(safe-area-inset-top));padding:4px 18px 8px}#head b{font-size:34px}#head small,#head span{font-size:14px}#head span{margin-top:2px}#cap{font-size:16px;bottom:calc(46px + env(safe-area-inset-bottom))}#crumbs{font-size:15px;bottom:calc(2px + env(safe-area-inset-bottom))}#dots button{height:38px}#endBox{padding:10px 20px 12px;top:44%}#endBox b{font-size:30px}#endBox span{font-size:15px;margin:2px 0 8px;max-width:60vw;margin-inline:auto}.dl{min-height:40px;font-size:18px}}
+@media(min-width:1800px){#cap{font-size:24px}#crumbs{font-size:20px}#head b{font-size:80px}#endBox.on{transform:translate(-50%,-50%) scale(1.25) rotate(-1deg)}}
 @media(max-width:600px){#cap{font-size:17px;bottom:56px}#cname{min-width:6.5em;font-size:15px}#dots button{width:24px}.note{padding-left:46px}.note::after{left:30px}}
 @media(prefers-reduced-motion:reduce){#cap,#head,#loading{transition:none}}
 </style>
@@ -480,7 +484,7 @@ const state=X=>{
  return{m:'walk',v:'summer',x,y:0}};
 
 let W=0,H=0,zf=1;
-const resize=()=>{W=innerWidth;H=innerHeight;renderer.setPixelRatio(PR());renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?58:42;zf=W/H<1?Math.min(1.35,.8/(W/H)):1;camera.updateProjectionMatrix();setLift(W/H<1?2.6:0)};
+const resize=()=>{W=innerWidth;H=innerHeight;renderer.setPixelRatio(PR());renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?58:42;zf=W/H<1?Math.min(1.35,.8/(W/H)):1;camera.updateProjectionMatrix();setLift(W/H<.62?2.6:W/H<1?1:0)};
 const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
 
 // ---------- picking ----------
@@ -528,7 +532,7 @@ const frame=()=>{const time=clock.getElapsedTime();const tgt=XMIN+Math.min(1,Mat
  puff.visible=S.m==='shiver'&&S.puff>0&&S.puff<1;if(puff.visible){const p=S.puff;puff.position.set(S.x,S.y-.2,3.9);puff.scale.setScalar(.4+Math.sin(p*Math.PI)*1)}
  // camera follows the hero
  camX=fx;const klB=W/H<1?0:Math.min(1,Math.max(0,(X-113)/4),Math.max(0,(138-X)/4));camY=4.1+fy*.9+klB*1.2;
- camera.position.set(camX,camY,13.5*zf*(1+klB*.32));camera.lookAt(camX,camY-1.9+(zf-1)*9,0);
+ camera.position.set(camX,camY,13.5*zf*(1+klB*.32));camera.lookAt(camX,camY-1.9+(W/H<1?3:0),0);
  if(!reduce){kite.position.y=6.6+Math.sin(time*1.1)*.2;kite.rotation.z=Math.sin(time*.8)*.08;
   clouds.forEach((c,i)=>{c.position.x=c.userData.x+Math.sin(time*.15+i)*.8});
   if(X>80&&X<118){const a=snow.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-.02;if(y<0)y=12;a.setY(i,y);let x=a.getX(i)+.03;if(x>113)x=83;a.setX(i,x)}a.needsUpdate=true}
