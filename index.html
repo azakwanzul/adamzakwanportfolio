@@ -173,7 +173,7 @@ Promise.race([Promise.all([fontsReady,imgsReady]),new Promise(r=>setTimeout(r,60
 }
 
 function build(){
-const PR=()=>Math.min(devicePixelRatio,innerWidth<700?1.5:1.25);renderer.setPixelRatio(PR());
+let prCap=innerWidth<700?1.25:1.25;const PR=()=>Math.min(devicePixelRatio,prCap);renderer.setPixelRatio(PR());
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xfbf6ea);
 const camera=new THREE.PerspectiveCamera(45,1,.1,400);
 const INK='#2b2420';
@@ -200,12 +200,13 @@ const pen=(c,s,R)=>{
   photo(im,x,y,w,h){if(!im)return P.rect(x,y,w,h,'#ddd');const m=c.getTransform();const px=m.a*x+m.e,py=m.d*(y+h)+m.f,pw=w*Math.abs(m.a),ph=h*Math.abs(m.d);const r=Math.max(pw/im.width,ph/im.height),sw=pw/r,sh=ph/r;c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,px,py,pw,ph);c.restore()},
   cloud(cx,cy,w,h,fill){const pts=[];const n=34;for(let i=0;i<n;i++){const t=i/n*Math.PI*2;const b=1+.16*Math.abs(Math.sin(t*3.5));pts.push([cx+Math.cos(t)*w/2*b,cy+Math.max(-h*.32,Math.sin(t)*h/2*b)])}P.poly(pts,fill,{hc:'rgba(74,134,197,.13)'})}
  };return P};
-const drawArt=(w,h,fn,o={})=>{const pad=o.pad??.35,W=w+pad*2,H=h+pad*2,s=Math.min(o.res||72,800/Math.max(W,H));const cw=Math.ceil(W*s),ch=Math.ceil(H*s);
+const drawArt=(w,h,fn,o={})=>{const pad=o.pad??.35,W=w+pad*2,H=h+pad*2,s=Math.min(o.res||60,640/Math.max(W,H));const cw=Math.ceil(W*s),ch=Math.ceil(H*s);
  const art=cnv(cw,ch),a=art.getContext('2d');a.translate(cw/2,ch-pad*s);a.scale(s,-s);fn(pen(a,s,rng(SEED++)));
  if(o.cut===false)return{canvas:art,W,H,pad};
  const sil=cnv(cw,ch),si=sil.getContext('2d'),r=Math.max(3,.085*s);for(let i=0;i<12;i++){const t=i/12*Math.PI*2;si.drawImage(art,Math.cos(t)*r,Math.sin(t)*r)}
  si.globalCompositeOperation='source-in';si.fillStyle='#fffdf7';si.fillRect(0,0,cw,ch);
  const out=cnv(cw,ch),ox=out.getContext('2d');ox.shadowColor='rgba(70,50,30,.3)';ox.shadowBlur=Math.max(4,.09*s);ox.shadowOffsetX=.05*s;ox.shadowOffsetY=.07*s;ox.drawImage(sil,0,0);ox.shadowColor='transparent';ox.drawImage(art,0,0);
+ art.width=art.height=0;sil.width=sil.height=0;
  return{canvas:out,W,H,pad}};
 const texOf=d=>{const t=new THREE.CanvasTexture(d.canvas);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t};
 const POP=[];
@@ -214,7 +215,7 @@ const spr=(w,h,fn,x,y,z,o={})=>{const d=drawArt(w,h,fn,o);const g=new THREE.Plan
 const flat=(w,d,fn,x,z,o={})=>{const a=drawArt(w,d,fn,{cut:false,pad:0,res:o.res||60});const g=new THREE.PlaneGeometry(a.W,a.H);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:texOf(a),transparent:true,depthWrite:false,depthTest:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.01,z);m.renderOrder=-5000+(o.ro||0);scene.add(m);return m};
 
 // ---------- notebook paper ----------
-const paperTex=(rep)=>{const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#fbf6ea';x.fillRect(0,0,512,512);for(let i=0;i<1800;i++){const v=230+Math.random()*20|0;x.fillStyle=`rgba(${v-30},${v-40},${v-60},.06)`;x.fillRect(Math.random()*512,Math.random()*512,2,2)}x.strokeStyle='#cfdcea';x.lineWidth=3;for(let y=32;y<512;y+=64){x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t};
+const paperTex=(rep)=>{const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#fbf6ea';x.fillRect(0,0,512,512);for(let i=0;i<1800;i++){const v=230+Math.random()*20|0;x.fillStyle=`rgba(${v-30},${v-40},${v-60},.06)`;x.fillRect(Math.random()*512,Math.random()*512,2,2)}x.strokeStyle='#cfdcea';x.lineWidth=3;for(let y=32;y<512;y+=64){x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t};
 let GP,BP;{const gp=new THREE.Mesh(new THREE.PlaneGeometry(420,80),new THREE.MeshBasicMaterial({map:paperTex([105,20]),depthWrite:false,depthTest:false}));gp.rotation.x=-Math.PI/2;gp.position.set(70,0,-20);gp.renderOrder=-10000;scene.add(gp);
  const bp=new THREE.Mesh(new THREE.PlaneGeometry(420,70),new THREE.MeshBasicMaterial({map:paperTex([105,17.5]),depthWrite:false,depthTest:false}));bp.position.set(70,30,-60);bp.renderOrder=-9000;scene.add(bp);
  const margin=new THREE.Mesh(new THREE.PlaneGeometry(.35,70),new THREE.MeshBasicMaterial({color:0xeaa5a0,depthWrite:false,depthTest:false}));margin.position.set(-30,30,-59.9);margin.renderOrder=-8999;scene.add(margin);GP=gp;BP=bp}
@@ -493,7 +494,7 @@ $('c').addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e
 // ---------- loop ----------
 const cap=$('cap'),head=$('head'),cname=$('cname');let capWant='',capShown='',capAt=-9,capBusy=false,introOn=null,headTimer=0;
 const showHead=(a,b,c,ms)=>{$('hS').textContent=a;$('hT').textContent=b;$('hU').textContent=c;head.classList.add('on');clearTimeout(headTimer);if(ms)headTimer=setTimeout(()=>head.classList.remove('on'),ms)};const clock=new THREE.Clock();const tmp=new THREE.Vector3();
-let lastMove=-9,cur=XMIN,camX=XMIN,camY=3.4,lastC=-1,prevBX=2;
+let frameN=0,lastT=0,perf=[],lastMove=-9,cur=XMIN,camX=XMIN,camY=3.4,lastC=-1,prevBX=2;
 const frame=()=>{const time=clock.getElapsedTime();const tgt=XMIN+Math.min(1,Math.max(0,scrollY/maxScroll()))*(XMAX-XMIN);if(tgt!==cur){lastMove=time}cur=tgt;const X=cur;
  const S=state(X);const moving=time-lastMove<.18;
  const px=planeX(X),py=planeY(X),pitch=X>58&&X<65?.12*Math.sin((X-58)/7*Math.PI):X>76&&X<82?-.08*Math.sin((X-76)/6*Math.PI):0;
@@ -564,7 +565,10 @@ const frame=()=>{const time=clock.getElapsedTime();const tgt=XMIN+Math.min(1,Mat
  if(capWant!==capShown&&now-capAt>1.1&&!capBusy){capBusy=true;cap.classList.remove('on');setTimeout(()=>{cap.textContent=capWant;capShown=capWant;capAt=clock.getElapsedTime();cap.classList.add('on');capBusy=false},reduce?0:420)}
  let ci=0;CHAPTERS.forEach((c,i)=>{if(X>=c[0]-.2)ci=i});if(ci!==lastC){lastC=ci;dots.forEach((b,i)=>b.classList.toggle('on',i===ci));cname.textContent=CHAPTERS[ci][1];if(ci>0)showHead('chapter '+(ci+1),CHAPTERS[ci][1],'',2000)}
  const intro=X<XMIN+2.5;if(intro!==introOn){introOn=intro;if(intro)showHead('a wayang kulit story','Adam Zakwan Zulkifli','CS, Economics & Psychology · Boston University',0);else if(lastC===0)head.classList.remove('on')}
- renderer.render(scene,camera);requestAnimationFrame(frame)};
+ frameN++;const dt=time-lastT;lastT=time;
+ if(moving){perf.push(dt);if(perf.length>45){const avg=perf.reduce((a,b)=>a+b,0)/perf.length;perf.length=0;if(avg>.024&&prCap>.75){prCap=Math.max(.75,prCap-.25);renderer.setPixelRatio(PR());renderer.setSize(W,H,false)}}}
+ const idle=!moving&&time-lastMove>1.2;
+ if(!idle||frameN%2===0)renderer.render(scene,camera);requestAnimationFrame(frame)};
 requestAnimationFrame(frame);
 $('loading').classList.add('done');
 }
