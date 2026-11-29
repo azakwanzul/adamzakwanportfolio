@@ -1,454 +1,511 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adam Zakwan Zulkifli - Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adam Zakwan Zulkifli</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Adam Zakwan Zulkifli: CS, Economics and Psychology at Boston University. A hand-drawn wayang kulit story from Kota Bharu to Boston.">
+<meta property="og:title" content="Adam Zakwan Zulkifli, a wayang kulit story">
+<meta property="og:description" content="CS, Economics and Psychology at Boston University. Scroll from Kota Bharu to Boston with a paper puppet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azakwanzul.github.io/adamzakwanportfolio/">
+<meta property="og:image" content="https://azakwanzul.github.io/adamzakwanportfolio/thumb.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a doodled notebook story, warm and playful, every card still professional
+   IDEA: a sketchbook page you scroll through; the burung candik rides, flies and walks Adam's journey
+   PICTURE: hand-inked paper cut-outs standing on ruled notebook paper, seen through a moving 3D camera
+   COLOUR and TYPE: marker red, kelantan yellow, sky blue, leaf green on cream paper with blue rules; Caveat + Patrick Hand
+   LAYOUT: the drawing is the whole screen; only a handwritten caption, a fading chapter heading and tiny breadcrumb dots float above it */
+:root{color-scheme:light;--paper:#fbf6ea;--ink:#2b2420;--red:#e05a47;--rule:#cfdcea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:19px/1.45 'Patrick Hand',cursive;overflow-x:clip}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#spacer{height:1450vh}
+.hand{border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fffdf7}
+#cap{position:fixed;z-index:4;left:50%;bottom:58px;transform:translateX(-50%);width:max-content;max-width:min(560px,90vw);text-align:center;font-size:20px;line-height:1.25;color:var(--ink);background:rgba(251,246,234,.92);padding:3px 14px;border-radius:14px 10px 16px 12px;opacity:0;transition:opacity .45s;pointer-events:none}
+#cap.on{opacity:1}
+#head{position:fixed;z-index:4;left:50%;top:9vh;transform:translate(-50%,8px);text-align:center;width:max-content;max-width:92vw;padding:10px 26px 14px;background:rgba(251,246,234,.94);border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:3px 6px 0 rgba(43,36,32,.1);opacity:0;transition:opacity .7s,transform .7s;pointer-events:none;text-shadow:0 0 8px var(--paper),0 0 4px var(--paper)}
+#head.on{opacity:1;transform:translate(-50%,0)}
+#head small{display:block;font-size:18px;color:var(--red)}
+#head b{display:block;font:700 clamp(40px,8vw,72px)/1 'Caveat',cursive;text-wrap:balance}
+#head b::after{content:"";display:block;height:4px;margin:2px auto 0;width:70%;background:var(--red);border-radius:50% 40% 60% 50%;transform:rotate(-1deg)}
+#head span{display:block;font-size:19px;margin-top:6px}
+#crumbs{position:fixed;z-index:5;bottom:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;font-size:17px;color:var(--ink)}
+#dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+#dots button::before{content:"";width:11px;height:11px;border:2px solid var(--ink);border-radius:50% 45% 55% 50%;background:var(--paper);transition:transform .2s}
+#dots button.on::before{background:var(--red);transform:scale(1.25)}
+#dots button:focus-visible{outline:2px dashed var(--ink);outline-offset:-4px}
+#dots{display:flex}
+#cname{min-width:7.5em;padding-left:8px}
+#txtLink{margin-left:6px;font:inherit;color:#7a6e64;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px}
+#endBox{position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-46%) rotate(-1deg);text-align:center;padding:22px 30px 24px;background:#fffdf7;border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 8px 0 rgba(43,36,32,.18);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;width:max-content;max-width:88vw}
+#endBox.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) rotate(-1deg)}
+#endBox b{display:block;font:700 44px/1 'Caveat',cursive}
+#endBox span{display:block;margin:4px 0 14px;color:#7a6e64}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;font:inherit;font-size:21px;color:#fff;background:var(--red);border:2.5px solid var(--ink);border-radius:14px 18px 12px 16px;text-decoration:none;cursor:pointer;box-shadow:2px 4px 0 var(--ink)}
+.dl:active{transform:translate(1px,2px);box-shadow:1px 2px 0 var(--ink)}
+.dl:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+#visits{display:block;font-size:15px;color:#7a6e64}
+#dlMsg{display:block;min-height:1.3em;margin-top:8px;font-size:16px;color:#7a6e64}
+#loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 33px);font:34px 'Caveat',cursive;transition:opacity .6s}
+#loading.done{opacity:0;pointer-events:none}
+#loading>div{text-align:center}#loading p{margin:6px 0 0}
+#ldSvg path{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.4s ease-in-out infinite}
+#ldSvg path:nth-child(2){animation-delay:.15s}#ldSvg path:nth-child(3){animation-delay:.3s}#ldSvg path:nth-child(4){animation-delay:.45s}#ldSvg path:nth-child(n+5){animation-delay:.6s}
+@keyframes draw{0%{stroke-dashoffset:300}55%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-300}}
+@media(prefers-reduced-motion:reduce){#ldSvg path{animation:none;stroke-dashoffset:0}}
+#card,#text{position:fixed;z-index:10;inset:0;display:none;place-items:center;background:rgba(43,36,32,.28);padding:16px}
+#card.open,#text.open{display:grid}
+.note{position:relative;padding:28px 26px 22px 56px;width:min(500px,100%);max-height:85vh;overflow:auto;transform:rotate(-.8deg);background:#fffdf7 repeating-linear-gradient(transparent 0 29px,var(--rule) 29px 31px);box-shadow:4px 8px 0 rgba(43,36,32,.12)}
+.note::after{content:"";position:absolute;top:0;bottom:0;left:38px;border-left:2px solid #eaa5a0}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;margin-left:-48px;background:rgba(246,196,69,.8);transform:rotate(3deg)}
+.note h2{font:40px/1 'Caveat',cursive;margin:0 34px 6px 0;text-wrap:balance}
+.note .k{color:var(--red);font-size:16px;margin:0 0 8px}
+.note ul{padding-left:18px;margin:6px 0 0}.note li{margin:4px 0}
+.note p{margin:6px 0}
+.hiForm{display:grid;gap:6px;margin:8px 0 14px}.hiForm label{font-size:16px;color:#7a6e64}.hiForm textarea,.hiForm input{font:16px Nunito,system-ui,sans-serif;padding:8px 10px;border:2px solid var(--ink);border-radius:8px 12px 9px 11px;background:#fff;color:var(--ink)}.hiForm .dl{justify-self:start;font-size:18px;min-height:44px}#hiStatus{min-height:1.2em;color:#7a6e64}
+.note img{display:block;width:100%;height:auto;border:6px solid #fff;box-shadow:0 2px 6px rgba(43,36,32,.25);margin:6px 0;transform:rotate(.6deg)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.thumbs img{margin:0;border-width:4px;transform:none}
+.x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font:30px 'Caveat',cursive;color:var(--ink);cursor:pointer}
+.x:focus-visible{outline:2px dashed var(--ink)}
+#text .note{width:min(720px,100%);transform:none}
+#text section{margin-top:16px}
+#text h3{font:30px/1.05 'Caveat',cursive;margin:10px 0 0}
+a{color:var(--red)}
+@media(max-width:600px){#cap{font-size:17px;bottom:56px}#cname{min-width:6.5em;font-size:15px}#dots button{width:24px}.note{padding-left:46px}.note::after{left:30px}}
+@media(prefers-reduced-motion:reduce){#cap,#head,#loading{transition:none}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">Portfolio</a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#background" class="nav-link">Background</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#achievements" class="nav-link">Achievements</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#photography" class="nav-link">Photography</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="spacer"></div>
+<div id="loading"><div><svg id="ldSvg" viewBox="0 0 120 220" width="120" height="220" aria-hidden="true" fill="none" stroke="#2b2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M52 20 L66 4 L74 36 L60 46 Z"/><path d="M56 46 C48 50 46 60 54 64 L80 60 L66 56 C70 50 66 44 56 46"/><path d="M42 72 L80 72 L84 112 L38 112 Z"/><path d="M38 112 L86 112 L80 176 L42 176 Z"/><path d="M80 76 L94 110 L100 150"/><path d="M42 76 L34 112 L40 148"/><path d="M60 176 L60 214"/><path d="M100 150 L110 214"/><path d="M40 148 L28 214"/><path d="M40 182 L60 182 M64 182 L88 182"/><path d="M20 214 L104 214"/></svg><p>drawing the puppet...</p></div></div>
+<div id="head" aria-live="polite"><small id="hS"></small><b id="hT"></b><span id="hU"></span></div>
+<div id="cap" aria-live="polite"></div>
+<div id="endBox" role="region" aria-label="Résumé"><b>Thanks for watching!</b><span>Want the full story on one page?</span><a class="dl" id="dlBtn" href="resume.pdf" download="Adam_Zulkifli_Resume.pdf" target="_blank" rel="noopener">Download my résumé</a><small id="dlMsg" aria-live="polite"></small><small id="visits"></small></div>
+<nav id="crumbs" aria-label="Chapters"><span id="dots"></span><span id="cname"></span><button id="txtLink" type="button">text</button></nav>
+<div id="card" role="dialog" aria-modal="true" aria-labelledby="cardT"><div class="note hand"><button class="x" aria-label="Close">x</button><h2 id="cardT"></h2><p class="k" id="cardK"></p><div id="cardB"></div></div></div>
+<div id="text" role="dialog" aria-modal="true" aria-label="Portfolio as text"><div class="note hand"><button class="x" aria-label="Close">x</button><h2>Adam Zakwan Zulkifli</h2><p class="k">Boston University · CS &amp; Economics, Psychology · Yayasan Khazanah Global Scholar</p><p><a class="dl" href="resume.pdf" download="Adam_Zulkifli_Resume.pdf" target="_blank" rel="noopener">Download my résumé</a></p><div id="textB"></div></div></div>
 
-    <!-- Home Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>Adam Zakwan Zulkifli</h1>
-                    <h2>Psychology & Economics Student</h2>
-                    <p>Passionate about data-driven solutions and creating meaningful impact through strategic consulting and technology.</p>
-                    <div class="hero-buttons">
-                        <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                        <a href="documents/AdamZakwanZulkifli_CV.pdf" class="btn btn-secondary" download="AdamZakwanZulkifli_CV">
-                            <i class="fas fa-download"></i> Download Resume
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="images/profilepicture.jpeg" alt="Adam Zakwan Profile Picture">
-                </div>
-            </div>
-        </div>
-    </section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// Visitor counter (GitHub Pages version): make a free site at goatcounter.com, tick
+// "Allow adding visitor counts on your website" in its settings, and put the code here, e.g. 'adamzakwan'.
+const GOAT='';
+const CONTACT={email:'adamzak1@bu.edu',linkedin:'https://www.linkedin.com/in/adam-zakwan-zulkifli'};
+const XMIN=-8,XMAX=200.5;
+const CHAPTERS=[[XMIN,'Kota Bharu'],[25,'KYUEM'],[47,'The flight'],[84,'Boston'],[113,'Kuala Lumpur'],[138,'Photos'],[184,'Say hi']];
+const PHOTOS=[['bridge','Golden Gate, golden hour','Golden Gate'],['canyon','Moonrise over the canyon','Canyon moonrise'],['sunset','Sunset ride','Sunset ride'],['geese','Geese at dusk','Geese at dusk'],['road','The open road','Open road'],['desert','Desert mirror','Desert mirror'],['sky','Skywriting with friends','Skywriting'],['alley','Lanterns in Chinatown','Lantern alley'],['dune','Evolution, on a sand dune','Evolution'],['windshield','Golden hour through the windshield','Windshield view'],['peaks','Snow on the desert peaks','Desert peaks'],['heli','Helicopter over the hills','Over the hills'],['harbor','Harbor afternoon','Harbor'],['hill','Sunset from the hilltop','Hilltop sunset'],['brooklyn','Brooklyn Bridge at golden hour','Brooklyn Bridge']];
+const ME=['adam','the real Adam :)','the real Adam :)'];
+const IMG={};
+const CARDS={
+kb:{s:0,t:'Growing up in Kota Bharu',k:'Kota Bharu, Kelantan',p:'Adam grew up in Kota Bharu, the state capital of Kelantan.'},
+sports:{s:0,t:'Growing up on the field',k:'Soccer · badminton · field hockey',p:'Adam grew up playing soccer, badminton and field hockey.'},
+home:{s:0,t:'KERIS',k:'Kelantan Resource Initiatives for Students · Founder & Co-director · May 2023 to present',b:['Founded and co-lead a student-led initiative providing scholarship guidance and mock interviews','Supported 200+ students in securing scholarships over three years']},
+kite:{s:0,t:'Languages',k:'Malay · English · Indonesian',b:['Malay (native)','English (fluent)','Indonesian (fluent)']},
+kyuem:{s:1,t:'Kolej Yayasan UEM (KYUEM)',k:'A-Levels · two years',p:'After high school, a scholarship took Adam to KYUEM, where he spent two years completing A-Levels.'},
+plane:{s:2,t:'Yayasan Khazanah Global Scholar',k:'Scholarship',p:'After A-Levels, the Yayasan Khazanah Global Scholarship took Adam to Boston University.'},
+bu:{s:3,t:'Boston University',k:'Expected May 2028',b:['B.A. Computer Science and Economics','B.A. Psychology','Cumulative GPA 3.76, Dean\'s List all semesters','Yayasan Khazanah Global Scholar']},
+bucg:{s:3,t:'BU Consulting Group',k:'Casing Analyst · Feb to May 2025',p:'Completed a semester-long consulting programme focused on structured problem-solving, case analysis and professional communication, through weekly case practice and alumni-led sessions.'},
+namsa:{s:3,t:'NAMSA',k:'National Assembly of Malaysian Students in America · Programs Officer · Mar 2025 to Apr 2026',p:'Coordinated logistics and on-site execution for the NAMSA Networking Dinner and Summit, managing vendors and stakeholders and preparing formal planning and post-event documentation.'},
+econ:{s:3,t:'Class projects',k:'Empirical Economics II, Boston University · Sep to Dec 2025',p:'Immigration status and weekly hours worked in the U.S. (2018 to 2024). Analysed 470,000+ observations from pooled IPUMS CPS ASEC microdata (2018 to 2024) to compare weekly hours worked by immigrant and native-born workers. Built linear, log-linear and interaction OLS models in Stata and wrote a full empirical paper with regression tables, diagnostics and policy interpretation.'},
+nudge:{s:4,t:'Nudge Malaysia',k:'Intern, Behavioral Economics · Kuala Lumpur · Jun to Aug 2025',b:['Designed behavioral interventions to support digital adoption among microentrepreneurs, using survey data in Excel and Tableau to find adoption barriers and propose fixes (simplified onboarding, peer testimonials, social norms framing)','Analysed Malaysia\'s position in the IMD World Competitiveness Ranking, linking macro-financial indicators with World Bank, DOSM and Bursa Malaysia data']},
+deloitte:{s:4,t:'Deloitte',k:'Technology & Transformation Intern · Kuala Lumpur · Jun to Aug 2026',b:['Researched how a national economic development plan and an SME development agency\'s objectives align with an SME IPO-readiness programme; co-authored a 50+ page report on its structure and proposed graduation themes','Evaluated prospective SME participants\' profiles and financials for an international market-expansion programme and engaged companies on participation, helping secure two companies\' enrollment','Analysed post-session survey data in Excel and built a project tracker to coordinate one-on-one advisory sessions','Ran secondary market research across Europe, Indonesia and Vietnam and turned findings into decks for market-entry assessments']},
+skills:{s:6,t:'Skills',k:'Core and technical',b:['Market research, data analysis, financial analysis','Stakeholder engagement, project coordination','Report writing, presentation development','Microsoft Office, Stata, Tableau, Python, SQL, HTML, CSS, JavaScript']},
+interests:{s:6,t:'Research interests',k:'What I like to work on',b:['Macroeconomics','Financial markets','Education policy','Public policy','Behavioral economics']},
+hi:{s:6,t:'Get in touch',k:'Contact',contact:true}
+};
+const SONG=[[XMIN,'Hi! I\'m Adam, as a wayang kulit puppet. Scroll to start the ride.'],[-4.5,'Growing up, I played soccer, badminton and field hockey. Tap the field.'],[2.6,'Watch out for that ball!'],[5,'This is Kota Bharu, the capital of Kelantan. I grew up here.'],[10,'I started KERIS here. Tap the sparkles: the house, the market, the kite.'],[12.2,'Hi, makcik! *waves*'],[19,'Vroom! Off on my EX5.'],[27,'After high school, a scholarship took me to KYUEM. Tap the college.'],[40,'Next stop: the airport!'],[46.6,'Parking the bike... up the stairs I go!'],[55,'Seatbelt on. Next stop: Boston!'],[63,'A Yayasan Khazanah scholarship. Tap the plane.'],[72,'Long flight... are we there yet?'],[84,'Landed! Brr... it\'s freezing.'],[88.2,'Much better. Hello, Boston!'],[92,'Boston University: CS, Economics and Psychology. Tap the buildings.'],[100.3,'Whoa! Icy...'],[104,'My research happens in my class projects. Tap the classroom.'],[113,'Summer! Back home to Kuala Lumpur.'],[117,'Hello, Petronas Twin Towers and TRX!'],[120,'Two internships so far. Tap the offices.'],[138.5,'Off the clock, I love taking photos.'],[143,'Tap any polaroid to see it big.'],[157,'Skywriting with friends was a good day.'],[167,'From the desert to the sea to New York. Keep going!'],[185,'That\'s my story so far. Tap a sign to say hi!'],[193,'The end (for now). Thanks for watching, terima kasih!'],[197.4,'Closing the curtain...'],[196,'Oh, and this is the real me. Hi!']];
 
-    <!-- Background Section -->
-    <section id="background" class="background">
-        <div class="container">
-            <h2 class="section-title">Background</h2>
-            
-            <!-- Education -->
-            <div class="background-category">
-                <h3><i class="fas fa-graduation-cap"></i> Education</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Boston University</h4>
-                            <p class="subtitle">B.A. Psychology and Economics | Expected Aug 2028</p>
-                            <ul>
-                                <li>GPA: 3.81 / 4.0</li>
-                                <li>Dean's List</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Kolej Yayasan UEM, Selangor, Malaysia</h4>
-                            <p class="subtitle">Cambridge International A-Level | Jun 2024</p>
-                            <ul>
-                                <li>Mathematics, Physics, Economics: 3A</li>
-                                <li>Yayasan Khazanah Global Scholarship Awards</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>SM Sains Tengku Muhammad Faris Petra</h4>
-                            <p class="subtitle">Malaysia Certificate of Examination | Mar 2022</p>
-                            <ul>
-                                <li>Science Stream: 8A+ 1A</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const contactHTML=()=>`<form id="hiForm" class="hiForm"><label for="hiMsg">Leave Adam a note</label><textarea id="hiMsg" maxlength="600" rows="3" placeholder="Hi Adam, I found your site and..."></textarea><label for="hiFrom">Your name or email (optional)</label><input id="hiFrom" maxlength="120" autocomplete="email"><button class="dl" type="submit">Send note</button><small id="hiStatus" aria-live="polite"></small></form><ul><li>Email: <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li><li>LinkedIn: <a href="${esc(CONTACT.linkedin)}">linkedin.com/in/adam-zakwan-zulkifli</a></li></ul>`;
+const bodyHTML=c=>c.contact?contactHTML():c.p?`<p>${esc(c.p)}</p>`:`<ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const $=id=>document.getElementById(id);
+const card=$('card'),text=$('text');
+let lastFocus=null,onSeen=()=>{};
+const openPhoto=([f,cap])=>{$('cardT').textContent=cap;$('cardK').textContent='Photo by Adam';if(f==='adam')$('cardK').textContent='Hi from the Golden Gate Bridge';$('cardB').innerHTML=`<img src="photos/${esc(f)}.jpg" alt="${esc(cap)}">`;lastFocus=document.activeElement;card.classList.add('open');card.querySelector('.x').focus()};
+const openCard=id=>{const c=CARDS[id];if(!c)return;setTimeout(()=>{if(id==='hi')wireHi()},0);$('cardT').textContent=c.t;$('cardK').textContent=c.k;$('cardB').innerHTML=bodyHTML(c);lastFocus=document.activeElement;card.classList.add('open');card.querySelector('.x').focus();onSeen(id)};
+const wireHi=()=>{const f=$('hiForm');if(!f||f.dataset.w)return;f.dataset.w=1;const st=$('hiStatus');
+ f.addEventListener('submit',async e=>{e.preventDefault();const msg=$('hiMsg').value.trim(),from=$('hiFrom').value.trim();if(!msg){st.textContent='Write a little something first.';return}
+  const fallback=()=>{const body=msg+(from?'\n\n'+from:'');st.innerHTML='';st.append('Notes are not saved for your account here, so copy it and email ');const a=document.createElement('a');a.href='mailto:'+CONTACT.email+'?subject=Hi%20Adam&body='+encodeURIComponent(body);a.textContent=CONTACT.email;st.append(a,'. ');const b=document.createElement('button');b.type='button';b.className='dl';b.style.cssText='font-size:15px;min-height:36px;padding:0 12px;margin-top:6px';b.textContent='Copy note';b.onclick=async()=>{try{await navigator.clipboard.writeText(body);b.textContent='Copied!'}catch(_){b.textContent='Select and copy it above'}};st.append(b)};
+  let db=null,user=null,uid=null;try{if(window.claude&&claude.use){db=await claude.use('db');user=await claude.use('user');uid=user?await user.id():null}}catch(_){db=null}
+  if(!db||!uid){fallback();return}
+  st.textContent='Sending...';try{await db.doc('notes/'+uid).set({msg,from,at:new Date().toISOString()});st.textContent='Sent! Thank you, Adam will read it.';f.reset()}catch(err){fallback()}})};
+const close=()=>{card.classList.remove('open');text.classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+document.querySelectorAll('.x').forEach(b=>b.addEventListener('click',close));
+[card,text].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)close()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('textB').innerHTML=CHAPTERS.map((ch,i)=>`<section><p class="k">${esc(ch[1])}</p>${i===5?`<div class="thumbs">${[...PHOTOS,ME].map(([f,c])=>`<img src="photos/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy">`).join('')}</div>`:''}${Object.values(CARDS).filter(c=>c.s===i).map(c=>`<h3>${esc(c.t)}</h3><p class="k">${esc(c.k)}</p>${bodyHTML(c)}`).join('')}</section>`).join('');
+{let blob=null,dlApi=null;fetch('resume.pdf').then(r=>r.ok?r.blob():null).then(b=>{blob=b}).catch(()=>{});
+ (async()=>{try{if(window.claude&&claude.use)dlApi=await claude.use('downloads')}catch(e){dlApi=null}})();
+ const msg=$('dlMsg');
+ document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',async e=>{if(!dlApi||!blob)return;e.preventDefault();msg.textContent='';
+  try{await dlApi.save({filename:'Adam_Zulkifli_Resume.pdf',data:blob});msg.textContent='Saved. Thank you!'}
+  catch(err){const c=err&&err.code;if(c==='declined')msg.textContent='No worries, it is here whenever you want it.';else if(c==='rate_limited')msg.textContent='One moment, then try again.';else{msg.textContent='Opening it in a new tab instead...';const w=document.createElement('a');w.href='resume.pdf';w.target='_blank';w.rel='noopener';document.body.appendChild(w);w.click();w.remove()}}}))}
+if(GOAT&&/^[a-z0-9-]+$/.test(GOAT)&&!/claudeusercontent|claude\.ai/.test(location.host)){const g=document.createElement('script');g.async=true;g.dataset.goatcounter=`https://${GOAT}.goatcounter.com/count`;g.src='https://gc.zgo.at/count.js';document.head.appendChild(g);
+ fetch(`https://${GOAT}.goatcounter.com/counter/TOTAL.json`).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count)$('visits').textContent=`You are one of ${String(j.count).replace(/[^0-9,. ]/g,'')} visitors. Thank you!`}).catch(()=>{})}
+$('txtLink').addEventListener('click',()=>{lastFocus=$('txtLink');text.classList.add('open');text.querySelector('.x').focus()});
+$('dots').innerHTML=CHAPTERS.map((c,i)=>`<button data-i="${i}" aria-label="${esc(c[1])}"></button>`).join('');
+const dots=[...$('dots').querySelectorAll('button')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const maxScroll=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+const xToScroll=x=>(x-XMIN)/(XMAX-XMIN)*maxScroll();
+let panId=0;const whip=to=>{const from=scrollY,d=to-from,id=++panId,T=reduce?0:Math.min(1400,500+Math.abs(d)/maxScroll()*2200),t0=performance.now();if(!T){scrollTo(0,to);return}
+ const step=now=>{if(id!==panId)return;const f=Math.min(1,(now-t0)/T),e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;scrollTo(0,from+d*e);if(f<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{panId++},{passive:true}));
+dots.forEach(b=>b.addEventListener('click',()=>whip(xToScroll(CHAPTERS[+b.dataset.i][0]+.5))));
 
-            <!-- Experience -->
-            <div class="background-category">
-                <h3><i class="fas fa-briefcase"></i> Experience</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Behavioral Insights Consultancy</h4>
-                            <p class="subtitle">Behavioral Economics Intern | Jun 2025 - Aug 2025</p>
-                            <p>Designed behavioral interventions for digital adoption among microentrepreneurs using Excel and Tableau. Developed strategies for IMPAK parental engagement programme with SMS nudges and community support. Analyzed Malaysia's IMD World Competitiveness Ranking and supported MOSTI & EPF training programs.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>National Assembly of Malaysian Students in America</h4>
-                            <p class="subtitle">Programs Officer | May 2025 - Present</p>
-                            <p>Coordinated logistics for NAMSA Networking Dinner, managed vendors and on-site support. Produced event documentation, meeting minutes, and official post-event reports. Served as event photographer and contributed to communication materials.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Boston University Consulting Group</h4>
-                            <p class="subtitle">Casing Analyst | Feb 2025 - May 2025</p>
-                            <p>Semester-long program refining case interview skills, industry knowledge, and structured problem-solving through weekly practice, alumni panels, and live case study analysis.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>CAS Student Government</h4>
-                            <p class="subtitle">Internal Affairs Committee | Nov 2024 - May 2025</p>
-                            <p>Enhanced YouTube presence by interviewing faculty members and releasing podcasts twice monthly, including video production and content strategy to engage wider student audience.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Kelantan Resource Initiatives for Students</h4>
-                            <p class="subtitle">Founder and Co-director | May 2023 - Present</p>
-                            <p>Established student-led organization focused on scholarship guidance, providing mock interviews and resources. Helped 200+ students secure scholarships over two years.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>BASE Initiatives</h4>
-                            <p class="subtitle">Head of IT | Nov 2022 - Dec 2023</p>
-                            <p>Coordinated hybrid scholarship-sharing sessions using OBS Studio, reaching 100+ participants through live YouTube streaming and Google Meet. Designed and maintained initiative's website using GitHub and VS Code.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Topaz Sports House</h4>
-                            <p class="subtitle">House Captain | Mar 2023 - Mar 2024</p>
-                            <p>Organized induction night, sports events, and fundraising activities. Controlled $1,500 house trip budget, coordinated logistics for house trip attended by 80+ members to win house cup.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-content">
-                            <h4>Kelantan State Education Sector</h4>
-                            <p class="subtitle">IT Intern | Jun 2023 - Jul 2023</p>
-                            <p>Streamlined school visit operations, managed documentation, and installed educational software on 10+ school computers to enhance readiness for TIMSS assessments, directly supporting student preparation.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+let renderer=null;
+try{if(typeof THREE!=='undefined'){renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});if(!renderer.getContext())renderer=null}}catch(e){renderer=null}
+if(!renderer){$('c').style.display='none';$('spacer').style.height='0';$('cap').style.display='none';$('head').style.display='none';$('crumbs').style.display='none';$('loading').classList.add('done');text.classList.add('open')}
+else{
+const fontsReady=Promise.race([Promise.all([document.fonts.load('40px "Caveat"'),document.fonts.load('20px "Patrick Hand"')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
+const imgsReady=Promise.all([...PHOTOS,ME].map(([f])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[f]=im;r()};im.onerror=r;im.src=`photos/${f}.jpg`})));
+Promise.race([Promise.all([fontsReady,imgsReady]),new Promise(r=>setTimeout(r,6000))]).then(build);
+}
 
-            <!-- Skills -->
-            <div class="background-category">
-                <h3><i class="fas fa-cogs"></i> Skills</h3>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h4>Programming & Data</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">HTML</span>
-                            <span class="skill-tag">CSS</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">Tableau</span>
-                            <span class="skill-tag">Google Colab</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Languages</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Malay (Native)</span>
-                            <span class="skill-tag">English (Fluent)</span>
-                            <span class="skill-tag">Indonesian (Fluent)</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Design & Creative</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Adobe Photoshop</span>
-                            <span class="skill-tag">Lightroom</span>
-                            <span class="skill-tag">Procreate</span>
-                            <span class="skill-tag">Canva</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Business & Development</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Microsoft Office</span>
-                            <span class="skill-tag">VS Code</span>
-                            <span class="skill-tag">GitHub</span>
-                            <span class="skill-tag">OBS Studio</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+function build(){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xfbf6ea);
+const camera=new THREE.PerspectiveCamera(45,1,.1,400);
+const INK='#2b2420';
+const C={red:'#e05a47',yel:'#f6c445',blue:'#4a86c5',lblue:'#a9cbe8',green:'#6dbb5f',dgreen:'#3f8a4f',brown:'#a0703f',wood:'#c98d55',cream:'#fff3dc',white:'#fffdf7',grey:'#a7afb6',dark:'#2b2420',pink:'#ef9f9a',teal:'#8cc9b8',orange:'#f2a15a',brick:'#b9543f',stone:'#d9c29c',glass:'#c7d6e0',navy:'#46607a'};
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-chart-line project-icon"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>DuitCerdik</h3>
-                        <p>Built a privacy-first personal finance app with dark-mode UI, smart dashboards, behavioral nudges, and lifestyle simulators. Designed for scalability and accessibility, with local data storage and optional cloud sync via Supabase.</p>
-                        <div class="project-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Tailwind</span>
-                            <span class="tag">Supabase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://azakwanzul.github.io/duitcerdikapp/" target="_blank" class="btn btn-small">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/azakwanzul/duitcerdikapp" target="_blank" class="btn btn-small">
-                                <i class="fab fa-github"></i> GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-gamepad project-icon"></i>
-                    </div>
-                    <div class="project-content">
-                        <h3>KYSG – Kata Yang Sama Game</h3>
-                        <p>Developed a multiplayer Wordle-style game for Malay 5-letter words with authentication, leaderboards, and shareable results. Implemented Supabase backend for auth, database, and admin word management; optimized for mobile-first play.</p>
-                        <div class="project-tags">
-                            <span class="tag">React (Vite)</span>
-                            <span class="tag">Tailwind</span>
-                            <span class="tag">Supabase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://azakwanzul.github.io/kysg/" target="_blank" class="btn btn-small">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/azakwanzul/kysg" target="_blank" class="btn btn-small">
-                                <i class="fab fa-github"></i> GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// ---------- hand-drawing kit ----------
+let SEED=7;
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const pen=(c,s,R)=>{
+ const j=v=>(R()-.5)*v;
+ const wob=(pts,amt,closed)=>{const out=[],n=pts.length,segs=closed?n:n-1;for(let i=0;i<segs;i++){const[a,b]=pts[i],[d,e]=pts[(i+1)%n];const k=Math.max(1,Math.ceil(Math.hypot(d-a,e-b)/.22));for(let t=0;t<k;t++){const f=t/k;out.push([a+(d-a)*f+j(amt),b+(e-b)*f+j(amt)])}}if(!closed)out.push([pts[n-1][0]+j(amt),pts[n-1][1]+j(amt)]);return out};
+ const path=(p,closed)=>{c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length;i++)c.lineTo(p[i][0],p[i][1]);if(closed)c.closePath()};
+ const P={
+  poly(pts,fill,o={}){
+   if(fill){const fp=wob(pts,.01,true);path(fp,true);c.fillStyle=fill;c.fill();
+    if(o.hatch!==false){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});const h=y1-y0;c.save();path(fp,true);c.clip();c.strokeStyle=o.hc||'rgba(43,36,32,.1)';c.lineWidth=.022;for(let x=x0-h;x<x1;x+=.1){c.beginPath();c.moveTo(x+j(.04),y0);c.lineTo(x+h+j(.04),y1);c.stroke()}c.restore()}}
+   if(o.ink!==false){c.strokeStyle=o.ink||INK;c.lineWidth=o.lw??.05;c.lineJoin=c.lineCap='round';for(let k=0;k<(o.passes||2);k++){path(wob(pts,o.amt??.028,true),true);c.stroke()}}},
+  ell(cx,cy,rx,ry,fill,o){const n=Math.max(14,Math.round((rx+ry)*16)),pts=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;pts.push([cx+Math.cos(t)*rx,cy+Math.sin(t)*ry])}P.poly(pts,fill,o)},
+  rect(x,y,w,h,fill,o){P.poly([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fill,o)},
+  line(pts,o={}){c.strokeStyle=o.color||INK;c.lineWidth=o.lw??.045;c.lineCap=c.lineJoin='round';for(let k=0;k<(o.passes||1);k++){path(wob(pts,o.amt??.02,false),false);c.stroke()}},
+  arc(cx,cy,r,a0,a1,o){const pts=[];for(let i=0;i<=16;i++){const t=a0+(a1-a0)*i/16;pts.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}P.line(pts,o)},
+  text(t,x,y,size,o={}){const m=c.getTransform();const px=m.a*x+m.c*y+m.e,py=m.b*x+m.d*y+m.f;c.save();c.setTransform(1,0,0,1,px,py);c.rotate(o.rot||0);c.font=`${o.font==='p'?'':'700 '}${size*Math.abs(m.a)}px ${o.font==='p'?'"Patrick Hand"':'"Caveat"'}, cursive`;c.fillStyle=o.color||INK;c.textAlign=o.align||'center';c.fillText(t,0,0);c.restore()},
+  photo(im,x,y,w,h){if(!im)return P.rect(x,y,w,h,'#ddd');const m=c.getTransform();const px=m.a*x+m.e,py=m.d*(y+h)+m.f,pw=w*Math.abs(m.a),ph=h*Math.abs(m.d);const r=Math.max(pw/im.width,ph/im.height),sw=pw/r,sh=ph/r;c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,px,py,pw,ph);c.restore()},
+  cloud(cx,cy,w,h,fill){const pts=[];const n=34;for(let i=0;i<n;i++){const t=i/n*Math.PI*2;const b=1+.16*Math.abs(Math.sin(t*3.5));pts.push([cx+Math.cos(t)*w/2*b,cy+Math.max(-h*.32,Math.sin(t)*h/2*b)])}P.poly(pts,fill,{hc:'rgba(74,134,197,.13)'})}
+ };return P};
+const drawArt=(w,h,fn,o={})=>{const pad=o.pad??.35,W=w+pad*2,H=h+pad*2,s=Math.min(o.res||88,1000/Math.max(W,H));const cw=Math.ceil(W*s),ch=Math.ceil(H*s);
+ const art=cnv(cw,ch),a=art.getContext('2d');a.translate(cw/2,ch-pad*s);a.scale(s,-s);fn(pen(a,s,rng(SEED++)));
+ if(o.cut===false)return{canvas:art,W,H,pad};
+ const sil=cnv(cw,ch),si=sil.getContext('2d'),r=Math.max(3,.085*s);for(let i=0;i<12;i++){const t=i/12*Math.PI*2;si.drawImage(art,Math.cos(t)*r,Math.sin(t)*r)}
+ si.globalCompositeOperation='source-in';si.fillStyle='#fffdf7';si.fillRect(0,0,cw,ch);
+ const out=cnv(cw,ch),ox=out.getContext('2d');ox.shadowColor='rgba(70,50,30,.3)';ox.shadowBlur=Math.max(4,.09*s);ox.shadowOffsetX=.05*s;ox.shadowOffsetY=.07*s;ox.drawImage(sil,0,0);ox.shadowColor='transparent';ox.drawImage(art,0,0);
+ return{canvas:out,W,H,pad}};
+const texOf=d=>{const t=new THREE.CanvasTexture(d.canvas);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;return t};
+const POP=[];
+const spr=(w,h,fn,x,y,z,o={})=>{const d=drawArt(w,h,fn,o);const g=new THREE.PlaneGeometry(d.W,d.H);g.translate(0,d.H/2-d.pad,0);
+ const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:texOf(d),transparent:true,depthWrite:false,depthTest:false}));m.position.set(x,y,z);m.renderOrder=Math.round(z*100)+(o.ro||0)+(o.cut===false?600:0);m.userData.cv=d.canvas;if(!o.parent&&!o.noPop)POP.push(m);(o.parent||scene).add(m);return m};
+const flat=(w,d,fn,x,z,o={})=>{const a=drawArt(w,d,fn,{cut:false,pad:0,res:o.res||60});const g=new THREE.PlaneGeometry(a.W,a.H);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:texOf(a),transparent:true,depthWrite:false,depthTest:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.01,z);m.renderOrder=-5000+(o.ro||0);scene.add(m);return m};
 
-    <!-- Achievements Section -->
-    <section id="achievements" class="achievements">
-        <div class="container">
-            <h2 class="section-title">Achievements</h2>
-            <div class="achievement-grid">
-                <div class="achievement-card">
-                    <div class="achievement-image">
-                        <img src="images/scholarship.JPG" alt="Scholarship Achievement">
-                    </div>
-                    <div class="achievement-content">
-                        <h3>Yayasan Khazanah Global Scholarship</h3>
-                        <p>Received prestigious scholarship for outstanding academic performance and leadership potential.</p>
-                    </div>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-image">
-                        <img src="images/housecaptain.JPG" alt="House Captain Achievement">
-                    </div>
-                    <div class="achievement-content">
-                        <h3>House Captain Leadership</h3>
-                        <p>Led Topaz Sports House to victory, managing budget and coordinating activities for 80+ members.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// ---------- notebook paper ----------
+const paperTex=(rep)=>{const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#fbf6ea';x.fillRect(0,0,512,512);for(let i=0;i<1800;i++){const v=230+Math.random()*20|0;x.fillStyle=`rgba(${v-30},${v-40},${v-60},.06)`;x.fillRect(Math.random()*512,Math.random()*512,2,2)}x.strokeStyle='#cfdcea';x.lineWidth=3;for(let y=32;y<512;y+=64){x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t};
+let GP,BP;{const gp=new THREE.Mesh(new THREE.PlaneGeometry(420,80),new THREE.MeshBasicMaterial({map:paperTex([105,20]),depthWrite:false,depthTest:false}));gp.rotation.x=-Math.PI/2;gp.position.set(70,0,-20);gp.renderOrder=-10000;scene.add(gp);
+ const bp=new THREE.Mesh(new THREE.PlaneGeometry(420,70),new THREE.MeshBasicMaterial({map:paperTex([105,17.5]),depthWrite:false,depthTest:false}));bp.position.set(70,30,-60);bp.renderOrder=-9000;scene.add(bp);
+ const margin=new THREE.Mesh(new THREE.PlaneGeometry(.35,70),new THREE.MeshBasicMaterial({color:0xeaa5a0,depthWrite:false,depthTest:false}));margin.position.set(-30,30,-59.9);margin.renderOrder=-8999;scene.add(margin);GP=gp;BP=bp}
 
-    <!-- Photography Section -->
-    <section id="photography" class="photography">
-        <div class="container">
-            <h2 class="section-title">Photography</h2>
-            <p class="section-subtitle">Capturing moments through my lens</p>
-            <div class="photo-grid">
-                <div class="photo-item">
-                    <img src="images/photography/arthurseat1.JPG" alt="Arthur's Seat Photography 1">
-                    <div class="photo-overlay">
-                        <h4>Arthur's Seat</h4>
-                    </div>
-                </div>
-                <div class="photo-item">
-                    <img src="images/photography/arthurseat2.JPG" alt="Arthur's Seat Photography 2">
-                    <div class="photo-overlay">
-                        <h4>Arthur's Seat</h4>
-                    </div>
-                </div>
-                <div class="photo-item">
-                    <img src="images/photography/arthurseat3.JPG" alt="Arthur's Seat Photography 3">
-                    <div class="photo-overlay">
-                        <h4>Arthur's Seat</h4>
-                    </div>
-                </div>
-                <div class="photo-item">
-                    <img src="images/photography/newyork.jpg" alt="New York Bridge">
-                    <div class="photo-overlay">
-                        <h4>New York</h4>
-                    </div>
-                </div>
-                <div class="photo-item">
-                    <img src="images/photography/bostonwinter.jpg" alt="Comm Ave Snow">
-                    <div class="photo-overlay">
-                        <h4>Boston Winter</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// ---------- reusable drawings ----------
+const D={
+ palm:P=>{const tr=[];for(let i=0;i<=8;i++){const y=i*.45;tr.push([.35*(y/3.6)**2,y])}P.poly([...tr.map(([x,y])=>[x-.14+y*.012,y]),...tr.reverse().map(([x,y])=>[x+.14-y*.012,y])],C.brown);for(let y=.4;y<3.5;y+=.45)P.line([[.35*(y/3.6)**2-.12,y],[.35*(y/3.6)**2+.12,y+.05]],{lw:.025});
+  const tx=.35,ty=3.6;[-2.9,-2.2,-1.2,-.4,.4,1.3,2.4,3.3].forEach((a,i)=>{const L=1.6,dx=Math.cos(a+Math.PI/2)*L,dy=Math.sin(a+Math.PI/2)*L*.7-.35,nx=-dy*.18,ny=dx*.18;P.poly([[tx,ty],[tx+dx*.45+nx,ty+dy*.45+ny+.15],[tx+dx,ty+dy],[tx+dx*.45-nx,ty+dy*.45-ny+.05]],i%2?C.dgreen:C.green)});P.ell(tx-.15,ty-.15,.14,.14,C.brown);P.ell(tx+.15,ty-.18,.14,.14,C.brown)},
+ tree:(c)=>P=>{P.rect(-.13,0,.26,1.4,C.brown);P.ell(-.5,1.7,.75,.65,c);P.ell(.5,1.8,.75,.7,c);P.ell(0,2.4,.85,.75,c)},
+ pine:P=>{P.rect(-.12,0,.24,.6,C.brown);[[.5,1.2,1.3],[1.3,1,1.2],[2.05,.75,1.1]].forEach(([b,w,h])=>{P.poly([[-w,b],[w,b],[0,b+h]],C.dgreen);P.poly([[-w*.4,b+h*.6],[w*.4,b+h*.6],[0,b+h]],C.white,{hatch:false});P.poly([[-w,b],[-w*.55,b+.12],[-w*.2,b],[w*.2,b+.1],[w*.6,b],[w,b+.08],[w,b-.05],[-w,b-.05]],C.white,{hatch:false,lw:.035})})},
+ cloud:(w,h)=>P=>P.cloud(0,h/2,w,h,C.white),
+ star:P=>{const p=[];for(let i=0;i<10;i++){const r=i%2?.12:.32,a=i*Math.PI/5+Math.PI/2;p.push([Math.cos(a)*r,.35+Math.sin(a)*r])}P.poly(p,C.yel,{lw:.04,hatch:false})},
+ title:(big,small,size)=>P=>{P.text(small,0,size*1.15,size*.38,{font:'p',color:C.red});P.text(big,0,.25,size);const w=big.length*size*.23;P.line([[-w,.05],[-w*.3,-.05],[w*.4,.02],[w,-.04]],{lw:.07,color:C.red,amt:.05})}
+};
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                        <h4>Email</h4>
-                        <p>adamzak1@bu.edu</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <div>
-                        <h4>Phone</h4>
-                        <p>+1 (617) 935-3407</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <h4>Location</h4>
-                        <p>Boston, MA</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// ---------- the wayang kulit puppet ----------
+const GOLD='#e2b04a',LEATHER='#d49a55',KAIN='#b8432f';
+const holes=(P,pts)=>pts.forEach(([x,y])=>P.ell(x,y,.035,.035,'#fbf6ea',{lw:.015,hatch:false}));
+const headDraw=(P,o)=>{
+ P.poly([[-.24,1.9],[-.12,2.14],[-.3,2.1],[-.5,1.62],[-.36,1.58]],INK,{lw:.03});
+ P.poly([[-.2,1.66],[.1,1.66],[.16,1.76],[.46,1.84],[.2,1.9],[.24,2.0],[.12,2.12],[-.14,2.12],[-.24,1.9]],'#c98a4b');
+ P.line([[.05,1.99],[.17,1.97]],{lw:.035});P.line([[.11,1.78],[.2,1.795]],{lw:.025});
+ if(o.helmet){const p=[];for(let i=0;i<=14;i++){const t=Math.PI*i/14;p.push([-.02+Math.cos(t)*.33,2.0+Math.sin(t)*.3])}P.poly(p,C.blue);P.line([[-.36,2.0],[.32,2.02]],{lw:.05})}
+ else if(o.beanie){const p=[];for(let i=0;i<=14;i++){const t=Math.PI*i/14;p.push([-.04+Math.cos(t)*.31,2.06+Math.sin(t)*.28])}P.poly(p,C.red);P.rect(-.37,2.0,.66,.12,C.cream,{lw:.03});P.ell(-.04,2.38,.09,.09,C.cream,{lw:.03})}
+ else{P.poly([[-.25,2.08],[.16,2.1],[.08,2.45],[-.1,2.8],[-.38,2.5]],GOLD);holes(P,[[-.08,2.3],[-.14,2.52],[.02,2.22]]);P.ell(-.06,2.15,.05,.05,C.red,{lw:.015,hatch:false})}
+ if(o.glasses){P.ell(.12,1.99,.1,.065,'#1b1715');P.line([[.02,2.0],[-.18,2.04]],{lw:.025})}};
+const bodyDraw=o=>P=>{
+ P.poly([[-.48,0],[-.08,0],[-.1,.13],[-.42,.12]],'#b07a3f',{lw:.035});
+ P.poly([[-.46,.1],[.42,.1],[.32,.98],[-.36,.98]],KAIN);
+ for(let r=0;r<4;r++)for(let c=0;c<4;c++)P.ell(-.3+c*.17+r*.02,.27+r*.18,.032,.032,GOLD,{lw:.012,hatch:false});
+ P.line([[-.43,.2],[.4,.2]],{lw:.05,color:GOLD});
+ P.poly([[.02,.1],[.26,.1],[.16,.98],[.06,.98]],GOLD,{lw:.03});
+ P.poly([[.05,0],[.58,0],[.62,.08],[.18,.16]],LEATHER,{lw:.035});
+ P.rect(-.39,.95,.74,.13,GOLD,{lw:.03});
+ P.poly([[-.3,1.07],[.3,1.07],[.44,1.62],[-.44,1.62]],LEATHER);
+ holes(P,[[-.15,1.2],[0,1.25],[.15,1.2],[-.22,1.42],[0,1.47],[.22,1.42]]);
+ P.ell(0,1.64,.34,.1,GOLD,{lw:.03});
+ if(o.scarf){P.poly([[-.32,1.6],[.3,1.6],[.32,1.75],[-.34,1.75]],C.green,{lw:.03});P.poly([[-.26,1.66],[-.08,1.62],[-.18,1.02],[-.36,1.08]],C.green,{lw:.03});P.line([[-.33,1.2],[-.17,1.17]],{lw:.03,color:C.yel});P.line([[-.31,1.38],[-.15,1.35]],{lw:.03,color:C.yel})}
+ headDraw(P,o)};
+const armDraw=c=>P=>{const L=1.3;P.poly([[-.06,L],[.06,L],[.12,L-.62],[.17,.12],[.07,.1],[0,L-.62]],c,{lw:.035});P.rect(-.07,L-.34,.15,.08,GOLD,{lw:.02,hatch:false});P.ell(.12,.07,.09,.09,c,{lw:.03});P.line([[.18,.1],[.25,.2]],{lw:.03})};
+const pup=new THREE.Group();scene.add(pup);
+const bodyTex={};[['plain',{}],['helmet',{helmet:1}],['winter',{beanie:1,scarf:1}],['summer',{glasses:1}]].forEach(([k,o])=>{bodyTex[k]=texOf(drawArt(1.4,3,bodyDraw(o)))});
+const pBody=spr(1.4,3,()=>{},0,0,0,{parent:pup});pBody.material.map=bodyTex.plain;
+const mkArm=(c,x)=>{const m=spr(.5,1.45,armDraw(c),0,0,0,{parent:pup,pad:.15});m.geometry.translate(0,-1.3,0);m.position.set(x,1.55,0);return m};
+const armB=mkArm('#a9733c',-.24),armF=mkArm(LEATHER,.24);
+const HAND=new THREE.Vector3(.12,.07-1.3,0);
+const rodMat=new THREE.MeshBasicMaterial({color:0x5a3a22,transparent:true,depthWrite:false,depthTest:false});
+const mkRod=w=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),rodMat);m.userData.w=w;scene.add(m);return m};
+const rodC=mkRod(.09),rodB=mkRod(.045),rodF=mkRod(.045);
+const setRod=(r,ax,ay,bx,by,z)=>{const dx=bx-ax,dy=by-ay,L=Math.max(.001,Math.hypot(dx,dy));r.position.set((ax+bx)/2,(ay+by)/2,z);r.scale.set(r.userData.w,L,1);r.rotation.z=Math.atan2(dy,dx)-Math.PI/2};
+const slotTex=texOf(drawArt(1,.4,P=>{P.ell(0,.2,.42,.12,'#3a2a1a',{lw:.03,hatch:false});P.line([[-.48,.06],[-.32,.03]],{lw:.03});P.line([[.32,.36],[.48,.33]],{lw:.03});P.ell(.4,.08,.03,.03,INK,{ink:false,hatch:false})},{cut:false,pad:.05}));
+const slot=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.5),new THREE.MeshBasicMaterial({map:slotTex,transparent:true,depthWrite:false,depthTest:false}));slot.rotation.x=-Math.PI/2;slot.renderOrder=-3000;scene.add(slot);
+const pw=new THREE.Vector3(),hw=new THREE.Vector3();
+const placePup=(x,baseY,z,k,ro,aF,aB,sway)=>{pup.position.set(x,baseY,z);pup.scale.setScalar(k);pup.rotation.z=sway;armF.rotation.z=aF;armB.rotation.z=aB;
+ pBody.renderOrder=ro;armB.renderOrder=ro-3;armF.renderOrder=ro+2;rodB.renderOrder=ro-4;rodC.renderOrder=ro-2;rodF.renderOrder=ro+1;
+ pup.updateMatrixWorld(true);pw.set(0,1.2,0);pBody.localToWorld(pw);setRod(rodC,x,0,pw.x,pw.y,z);
+ hw.copy(HAND);armF.localToWorld(hw);setRod(rodF,hw.x+.35,0,hw.x,hw.y,z);hw.copy(HAND);armB.localToWorld(hw);setRod(rodB,hw.x-.25,0,hw.x,hw.y,z);
+ slot.position.set(x,.015,z)};
+const pupVis=v=>{pup.visible=v;rodC.visible=rodB.visible=rodF.visible=slot.visible=v};
+const face=spr(.9,1.3,P=>{const o={};P.poly([[-.2,1.66-1.5],[.1,.16],[.16,.26],[.46,.34],[.2,.4],[.24,.5],[.12,.62],[-.14,.62],[-.24,.4]],'#c98a4b');P.line([[.05,.49],[.17,.47]],{lw:.035});P.poly([[-.25,.58],[.16,.6],[.08,.95],[-.1,1.2],[-.38,.98]],GOLD)},0,0,2.75,{pad:.1,noPop:1});face.visible=false;
+const puff=spr(3,3,P=>{P.cloud(0,1.3,2.6,2,C.white);[[-1.2,2.5],[1.3,2.6],[1.4,.4],[-1.3,.5]].forEach(([x,y])=>{P.line([[x-.15,y],[x+.15,y]],{lw:.05});P.line([[x,y-.15],[x,y+.15]],{lw:.05})})},0,0,3.8,{noPop:1});puff.visible=false;
+const shadowTex=(()=>{const c=cnv(128,64),x=c.getContext('2d');const g=x.createRadialGradient(64,32,4,64,32,62);g.addColorStop(0,'rgba(60,40,25,.35)');g.addColorStop(1,'rgba(60,40,25,0)');x.fillStyle=g;x.fillRect(0,0,128,64);return new THREE.CanvasTexture(c)})();
+const shadow=(w)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w*.35),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,depthTest:false}));m.rotation.x=-Math.PI/2;m.position.y=.02;m.renderOrder=-4000;scene.add(m);return m};
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Adam Zakwan Zulkifli. All rights reserved.</p>
-        </div>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/adam-zakwan-011a54249" class="social-link"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/azakwanzul" class="social-link"><i class="fab fa-github"></i></a>
-            <a href="https://www.instagram.com/azakwanzul" class="social-link"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.facebook.com/adam.zakwan69/" class="social-link"><i class="fab fa-facebook"></i></a>
-            <a href="https://t.me/azakwanzul" class="social-link"><i class="fab fa-telegram"></i></a>
-        </div>
-    </footer>
+// ---------- clickables ----------
+const clickables=[],stars={};
+const clk=(m,id,sy,sx=0)=>{m.userData.card=id;clickables.push(m);const st=spr(.8,.8,D.star,m.position.x+sx,m.position.y+sy,m.position.z+.3,{pad:.15});st.userData.y=st.position.y;stars[id]=st;return m};
+onSeen=id=>{const st=stars[id];if(st)st.material.opacity=.3};
 
-    <script>
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
+// ---------- 0. title page ----------
 
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+// ---------- 1. Kota Bharu ----------
+flat(9,3.2,P=>{P.rect(-4.5,0,9,3.2,'#a9d48f',{ink:false,hc:'rgba(63,138,79,.18)'});P.rect(-4.3,.2,8.6,2.8,null,{lw:.05,ink:C.white});P.line([[0,.2],[0,3]],{lw:.05,color:C.white});P.ell(0,1.6,.6,.6,null,{lw:.045,ink:C.white})},-1,-4.6,{ro:4});
+clk(spr(8.4,2.6,P=>{
+ P.line([[-4,0],[-4,1.4],[-2.6,1.4],[-2.6,0]],{lw:.07});for(let i=1;i<4;i++)P.line([[-4+i*.35,1.4],[-3.95+i*.35,.1]],{lw:.02,color:'rgba(43,36,32,.35)'});P.ell(-2.2,.22,.22,.22,C.white,{hatch:false});P.poly([[-2.26,.3],[-2.14,.3],[-2.1,.18],[-2.2,.1],[-2.3,.18]],INK,{lw:.01});
+ P.line([[-1.2,0],[-1.2,1.55]],{lw:.06});P.line([[1.2,0],[1.2,1.55]],{lw:.06});P.rect(-1.2,1.1,2.4,.45,'rgba(255,253,247,.6)',{lw:.035,hatch:false});for(let i=1;i<8;i++)P.line([[-1.2+i*.3,1.1],[-1.2+i*.3,1.55]],{lw:.015,color:'rgba(43,36,32,.45)'});
+ P.ell(-.4,.55,.2,.26,null,{lw:.04});P.line([[-.4,.29],[-.25,-.05]],{lw:.05});P.ell(.55,1.95,.07,.07,C.white,{lw:.02,hatch:false});P.poly([[.5,2.0],[.6,2.0],[.72,2.3],[.38,2.3]],C.white,{lw:.025,hatch:false});
+ P.line([[2.3,1.6],[2.75,.2],[3.05,.15]],{lw:.08,color:C.brown});P.line([[3.6,1.6],[3.15,.2],[2.85,.15]],{lw:.08,color:C.blue});P.ell(3.4,.12,.11,.11,C.yel,{lw:.025,hatch:false})
+},-1,0,-3.4),'sports',2.9);
+const hillRow=(x,z,w,h,c)=>spr(w,h,P=>{P.poly([[-w/2,0],...Array.from({length:12},(_,i)=>{const t=i/11;return[-w/2+t*w,h*(.55+.45*Math.sin(t*Math.PI)*(.7+.3*Math.sin(t*9)))]}),[w/2,0]],c,{hc:'rgba(43,36,32,.07)'})},x,0,z,{res:40});
+hillRow(13,-10,22,4,'#b9dca0');hillRow(20,-11,26,5,'#a6d18e');
+[17.2,23].forEach((x,i)=>spr(3.4,4.6,D.palm,x,0,-2.5-i*.6));
+const house=clk(spr(5,5,P=>{[-1.4,-.5,.5,1.4].forEach(x=>P.rect(x-.08,0,.16,1.2,C.brown,{lw:.035}));P.rect(-1.8,1.2,3.6,2,C.wood);for(let y=1.5;y<3.1;y+=.32)P.line([[-1.7,y],[1.7,y]],{lw:.018,color:'rgba(43,36,32,.4)'});P.rect(-1.45,1.75,.75,.75,C.lblue);P.line([[-1.08,1.75],[-1.08,2.5]],{lw:.03});P.rect(.7,1.75,.75,.75,C.lblue);P.line([[1.07,1.75],[1.07,2.5]],{lw:.03});P.rect(-.3,1.2,.6,1.3,'#8a5530');P.poly([[-2.4,3.15],[2.4,3.15],[0,4.8]],C.red);for(let i=1;i<5;i++)P.line([[-2.4+i*.42,3.15+i*.33],[2.4-i*.42,3.15+i*.33]],{lw:.02,color:'rgba(43,36,32,.35)'});P.line([[-.5,0],[-.25,1.2]],{lw:.04});P.line([[.5,0],[.25,1.2]],{lw:.04});for(let i=1;i<4;i++)P.line([[-.5+i*.06,i*.3],[.5-i*.06,i*.3]],{lw:.03})},5,0,-1.5),'home',5.4);
+const market=clk(spr(5.6,6.4,P=>{const fh=1.15;for(let k=0;k<4;k++){const y=k*fh;P.poly([[-2.4,y],[-1.25,y],[-1.25,y+fh],[-2.4,y+fh*.96]],'#efdcb9');P.poly([[1.25,y],[2.4,y],[2.4,y+fh*.96],[1.25,y+fh]],'#efdcb9');P.rect(-1.25,y,2.5,fh,C.cream);const band=k%2?C.blue:C.navy;P.rect(-1.1,y+.35,2.2,.45,band,{lw:.035});P.poly([[-2.3,y+.38],[-1.35,y+.36],[-1.35,y+.8],[-2.3,y+.78]],band,{lw:.03});P.poly([[1.35,y+.36],[2.3,y+.38],[2.3,y+.78],[1.35,y+.8]],band,{lw:.03});P.rect(-2.55,y+fh-.07,5.1,.13,C.red,{lw:.035})}P.poly([[-2.75,4.6],[2.75,4.6],[0,6.2]],C.dgreen)},13,0,-3.5),'kb',7);
+spr(7.2,3.6,P=>{[[C.yel,2.6],[C.teal,3.1],[C.pink,2.6],[C.lblue,3]].forEach(([c,h],i)=>{const x=-3.4+i*1.7;P.rect(x,0,1.6,h,c);P.rect(x-.05,h,1.7,.18,C.red,{lw:.035});P.rect(x+.35,h-1.1,.9,.6,C.white,{lw:.03});P.poly([[x+.3,0],[x+1.3,0],[x+1.3,.9],[x+.8,1.2],[x+.3,.9]],'#7a5a44',{lw:.035})})},19.5,0,-5);
+const kite=clk(spr(3.8,3.2,P=>{P.ell(0,1.95,1.75,.45,C.red);P.ell(-1,1.95,.38,.18,C.yel,{lw:.03});P.ell(1,1.95,.38,.18,C.yel,{lw:.03});const t=[];for(let i=0;i<=12;i++){const a=Math.PI*(1.1+.8*i/12);t.push([Math.cos(a)*1.05,1.05+Math.sin(a)*1.05])}for(let i=12;i>=0;i--){const a=Math.PI*(1.12+.76*i/12);t.push([Math.cos(a)*.8,1.3+Math.sin(a)*.8])}P.poly(t,C.blue);P.poly([[0,3],[.33,2],[0,1.15],[-.33,2]],C.yel);P.ell(0,2,.1,.1,C.white,{lw:.025,hatch:false})},8.5,6.6,-2.5),'kite',.5,2.3);
+{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(8.5,6.8,-2.5),new THREE.Vector3(7,4,-2),new THREE.Vector3(5.6,3.6,-1.5)]),new THREE.LineBasicMaterial({color:0x2b2420,depthTest:false}));l.renderOrder=-240;scene.add(l)}
+// road from KB to the airport
+for(let x=-14;x<50;x+=8)flat(8,1.9,P=>{P.rect(-4,0,8,1.9,'#cfc8bd',{ink:false,hc:'rgba(43,36,32,.08)'});P.line([[-4,1.85],[4,1.85]],{lw:.05});P.line([[-4,.05],[4,.05]],{lw:.05});for(let i=0;i<4;i++)P.line([[-3.6+i*2,.95],[-2.6+i*2,.95]],{lw:.07,color:C.white})},x+4,3.6,{ro:1});
 
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        }));
+// ---------- the EX5-style kapcai ----------
+const bike=new THREE.Group();scene.add(bike);
+const wheel=()=>{const m=spr(1,1,P=>{P.ell(0,.5,.46,.46,'#3a3430');P.ell(0,.5,.3,.3,C.grey,{lw:.035});P.ell(0,.5,.08,.08,INK,{hatch:false,lw:.03});for(let i=0;i<5;i++){const a=i*Math.PI*2/5;P.line([[0,.5],[Math.cos(a)*.28,.5+Math.sin(a)*.28]],{lw:.04})}},0,0,0,{parent:bike,pad:.12});m.geometry.translate(0,-.5,0);m.renderOrder=330;return m};
+const wB=wheel(),wF=wheel();wB.position.set(-.95,.46,0);wF.position.set(1.05,.46,0);
+const bikeFrame=spr(3,1.8,P=>{P.line([[1.05,.46],[.75,1.45]],{lw:.07});P.poly([[-1.35,.75],[-.55,.62],[-.1,.95],[-.2,1.2],[-1.2,1.25]],C.red);P.poly([[-.15,.95],[.55,.62],[.8,.75],[.7,1.05],[-.1,1.15]],'#3a3430');P.poly([[-1.25,1.22],[-.2,1.22],[-.25,1.38],[-1.2,1.4]],'#3a3430',{lw:.035});P.poly([[.55,1.1],[.95,1.0],[1.0,1.45],[.7,1.5]],C.red);P.ell(1.02,1.3,.13,.11,C.yel,{lw:.03});P.line([[.6,1.6],[.85,1.5]],{lw:.06});P.poly([[.9,.75],[1.3,.7],[1.2,.6],[.85,.62]],C.red,{lw:.03});P.poly([[-1.5,.55],[-.6,.45],[-.6,.55],[-1.45,.65]],C.grey,{lw:.03});P.poly([[-1.35,.85],[-1.55,.75],[-1.35,.6],[-.9,.7]],C.red,{lw:.03})},0,0,0,{parent:bike});bikeFrame.renderOrder=335;
+bike.position.set(2,0,3.6);const bikeSh=shadow(3);
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+// ---------- 2. KYUEM ----------
+hillRow(30,-10,30,5,'#a6d18e');hillRow(40,-11,20,4,'#b9dca0');
+const college=clk(spr(10.5,8.2,P=>{P.rect(-5,0,10,2.6,C.white);P.rect(-5.2,2.6,10.4,.25,C.blue,{lw:.035});P.rect(-4.8,2.85,9.6,1.7,C.white);P.poly([[-5.3,4.55],[5.3,4.55],[4,5.6],[-4,5.6]],C.blue);for(let i=0;i<8;i++){const x=-4.4+i*1.15;if(i!==4){P.rect(x,.7,.6,1.1,C.lblue,{lw:.035});}P.rect(x,3.2,.6,.9,C.lblue,{lw:.035})}P.rect(.15-.6,0,1.2,1.8,'#8a5530');P.rect(-.85,5.6,1.7,1.8,C.white);P.poly([[-1.1,7.4],[1.1,7.4],[0,8.2]],C.blue);P.ell(0,6.5,.5,.5,C.cream);P.line([[0,6.5],[0,6.85]],{lw:.04});P.line([[0,6.5],[.25,6.5]],{lw:.04})},34,0,-4.5),'kyuem',9,0);
+spr(2,1.4,P=>{P.line([[-.8,0],[-.8,1.1],[.8,1.1],[.8,0]],{lw:.07});for(let i=0;i<4;i++)P.line([[-.8+i*.5,1.1],[-.7+i*.5,.2]],{lw:.02,color:'rgba(43,36,32,.4)'})},28,0,-1);
+spr(3,3.3,D.tree(C.green),26,0,-2.2);spr(3,3.3,D.tree(C.dgreen),40,0,-2.5);spr(3.4,4.6,D.palm,42.5,0,-1.4);
 
-        // Download resume functionality
-        document.getElementById('download-resume').addEventListener('click', function(e) {
-            document.getElementById('download-resume').addEventListener('click', function(e) {
-            // Track download analytics if needed
-            console.log('Resume downloaded');
-        });
-        });
+// ---------- 3. airport + flight ----------
+spr(9.5,4,P=>{P.rect(-4.5,0,9,2.6,C.glass);for(let i=0;i<9;i++)P.line([[-4.5+i,0],[-4.5+i,2.6]],{lw:.03});P.poly([[-4.7,2.6],[4.7,2.6],[4.2,3.3],[-4.2,3.5]],C.white);P.rect(-1.6,2.9,3.2,.6,C.yel,{lw:.035});P.text('AIRPORT',0,3.03,.45,{font:'p'})},50,0,-4);
+spr(1.8,6.5,P=>{P.rect(-.35,0,.7,4.8,C.white);P.poly([[-.9,4.8],[.9,4.8],[.75,5.7],[-.75,5.7]],C.lblue);P.rect(-.95,5.7,1.9,.2,C.red,{lw:.035});P.line([[0,5.9],[0,6.4]],{lw:.04})},45,0,-5.5);
+const planeG=new THREE.Group();scene.add(planeG);
+const planeArt=spr(8.4,3.4,P=>{P.line([[-1.6,.35],[-1.6,1.0]],{lw:.07});P.ell(-1.6,.24,.24,.24,'#3a3430');P.line([[2.4,.35],[2.4,.95]],{lw:.07});P.ell(2.4,.22,.2,.2,'#3a3430');
+ P.poly([[-3.2,1.7],[-3.95,3.1],[-3.35,3.1],[-2.4,1.8]],C.red);
+ P.poly([[-3.95,1.6],[-3.6,1.0],[2.8,.92],[3.6,1.05],[4.0,1.38],[3.85,1.78],[3.2,2.08],[-3.2,2.18]],C.white,{hc:'rgba(74,134,197,.1)'});
+ P.poly([[-3.75,1.32],[3.9,1.3],[3.93,1.46],[-3.8,1.48]],C.red,{lw:.02});
+ for(let i=0;i<10;i++)if(i!==9)P.ell(-2.6+i*.5,1.78,.1,.12,C.lblue,{lw:.025,hatch:false});
+ P.poly([[3.25,1.72],[3.72,1.6],[3.6,1.88],[3.22,1.93]],C.blue,{lw:.025});P.rect(2.4,1.12,.42,.84,'#efe8dc',{lw:.03});
+ P.poly([[-.6,1.25],[1.2,1.2],[-.2,.28],[-1,.28]],'#dfe6ec');P.ell(.3,.78,.48,.22,'#c7ced6');P.poly([[-3.7,1.75],[-2.7,1.75],[-3.3,2.05]],'#dfe6ec',{lw:.03})},0,0,0,{parent:planeG});
+planeArt.renderOrder=260;face.renderOrder=265;
+const DOOR=2.6,WIN=1.9;
+clk(planeArt,'plane',3.6,0);
+const stairs=spr(2.2,1.3,P=>{const st=[[-1,0]];for(let i=0;i<5;i++){st.push([-1+i*.4,i*.22+.22]);st.push([-.6+i*.4,i*.22+.22])}st.push([1,1.12],[1,0]);P.poly(st,C.grey);P.line([[-1.05,.5],[.95,1.6]],{lw:.04});P.line([[-1,0],[-1.05,.5]],{lw:.035})},0,0,2.9);
+const stairs2=spr(2.2,1.3,P=>{const st=[[-1,0]];for(let i=0;i<5;i++){st.push([-1+i*.4,i*.22+.22]);st.push([-.6+i*.4,i*.22+.22])}st.push([1,1.12],[1,0]);P.poly(st,C.grey);P.line([[-1.05,.5],[.95,1.6]],{lw:.04})},0,0,2.9);stairs2.scale.x=-1;
+const planeSh=shadow(7);
+for(let x=61;x<84;x+=12)flat(12,22,P=>{P.rect(-6,0,12,22,'#a8d0ec',{ink:false,hc:'rgba(74,134,197,.18)'});for(let i=0;i<26;i++){const wx=-5.4+(i%6)*2.1+(Math.floor(i/6)%2)*1,wy=1+Math.floor(i/6)*4.6;P.arc(wx,wy,.35,.2,Math.PI-.2,{lw:.045,color:'#3a6fa0'})}},x+6,-6,{res:40});
+const clouds=[];for(let i=0;i<16;i++){const w=2+Math.random()*2.5;const c=spr(w,w*.5,D.cloud(w,w*.5),56+i*1.8+Math.random(),4+Math.random()*9,-7+Math.random()*7);c.userData.x=c.position.x;clouds.push(c)}
+for(let i=0;i<10;i++){const w=2.4+Math.random()*2;spr(w,w*.5,D.cloud(w,w*.5),-14+i*17+Math.random()*5,9+Math.random()*3,-12)}
+spr(6,2,P=>{const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push([-2.8+t*5.6,.4+Math.sin(t*Math.PI)*1.2])}for(let i=0;i<20;i+=2)P.line([pts[i],pts[i+1]],{lw:.05,color:C.red});P.text('KUL',-2.7,0,.45,{font:'p'});P.text('BOS',2.7,0,.45,{font:'p'})},70,10.5,-5,{cut:false});
 
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+// ---------- 4. Boston ----------
+for(let x=82;x<118;x+=12)flat(12,16,P=>{P.poly([[-6,.3],[6,0],[6,15.6],[-6,16]],C.white,{ink:false,hc:'rgba(74,134,197,.08)'});for(let i=0;i<10;i++)P.arc(-5+(i%5)*2.4,2+Math.floor(i/5)*7+(i%2),.6,.3,Math.PI-.3,{lw:.03,color:'#9ab7d0'})},x+6,-4.5,{ro:2});
+for(let x=84;x<116;x+=10)flat(10,2.6,P=>{P.rect(-5,0,10,2.6,'#cfe3f2',{ink:false,hc:'rgba(74,134,197,.15)'});P.line([[-5,2.55],[5,2.55]],{lw:.045});P.line([[-5,.05],[5,.05]],{lw:.045})},x+5,-9,{ro:3});
+spr(18,8,P=>{[[-8,3.5],[-6.4,6],[-5,3],[-3.6,7.5],[-1.8,4.5],[1.4,6.5],[3,3.8],[4.6,7.8],[6.4,5]].forEach(([x,h])=>{P.rect(x,0,1.5,h,'#c9d3dd',{lw:.035});P.rect(x-.05,h,1.6,.18,C.white,{lw:.03,hatch:false})})},100,0,-11,{res:40});
+const town=(x,z,h,c,id)=>{const m=spr(3,h+.8,P=>{P.rect(-1.3,0,2.6,h,c);for(let y=.4;y<h;y+=.35)P.line([[-1.25,y],[1.25,y]],{lw:.012,color:'rgba(43,36,32,.3)'});P.rect(-1.4,h,2.8,.25,'#5a3d33',{lw:.035});P.poly([[-1.5,h+.22],[-.7,h+.45],[.2,h+.3],[1.1,h+.5],[1.5,h+.25]],C.white,{hatch:false,lw:.035});for(let r=0;r<Math.floor((h-1.3)/1.1);r++)[-.85,.3].forEach(wx=>P.rect(wx,1.5+r*1.1,.55,.7,C.lblue,{lw:.03}));P.rect(-.32,0,.64,1.1,'#3d4d5c',{lw:.035})},x,0,z);if(id)clk(m,id,h+1.6);return m};
+town(90.5,-3,4.4,C.brick,'bucg');town(93.4,-3.6,5.4,'#a3493a');town(102.4,-3,4.6,'#c0634a','namsa');
+clk(spr(4.6,11.2,P=>{let y=0;[[3.4,1.3,0],[2.9,1.15,.5],[3.1,1.15,-.4],[2.7,1.15,.42],[2.9,1.15,-.35],[2.5,1.15,.38],[2.7,1.15,-.28],[2.3,1.1,.24],[2.1,1.05,-.14]].forEach(([w,h,x],i)=>{P.rect(x-w/2,y,w,h,i%2?'#bccbd6':C.glass);P.rect(x-w/2+.08,y+h*.32,w-.16,h*.42,C.navy,{lw:.03});[-.25,0,.25].forEach(f=>P.line([[x+f*w,y+.1],[x+f*w,y+h-.1]],{lw:.025,color:C.white}));P.poly([[x-w/2-.05,y+h-.02],[x+w/2+.05,y+h-.02],[x+w/2,y+h+.12],[x-w/2,y+h+.1]],C.white,{hatch:false,lw:.03});y+=h})},97.5,0,-4.5),'bu',6.5,2.6);
+clk(spr(5.4,4.8,P=>{P.rect(-2.5,0,5,3.6,C.stone);[-2.3,2.0].forEach(x=>P.rect(x,0,.3,3.6,'#c7ad83',{lw:.035}));P.rect(-2.7,3.6,5.4,.3,'#a88f6c');P.poly([[-2.8,3.88],[-1,4.1],[1,3.95],[2.8,4.1],[2.8,3.86]],C.white,{hatch:false,lw:.035});
+ P.rect(-1.7,1.1,3.4,1.9,'#2f5a48');P.rect(-1.85,.95,3.7,.15,C.brown,{lw:.03});P.text('y = a + bx',0,2.25,.42,{font:'p',color:C.white});P.line([[-1.2,1.55],[-.2,1.75],[.6,1.5],[1.3,1.85]],{lw:.03,color:C.white});P.rect(-.35,0,.7,.95,'#5a3d33',{lw:.035});P.text('Class projects',0,3.15,.4,{font:'p'})},108,0,-2.5),'econ',5.6);
+[[88.5,-1],[95.6,-.6],[105.3,-1],[111.3,-1.6],[99.8,-7]].forEach(([x,z])=>spr(2.8,3.4,D.pine,x,0,z));
+const snowTex=(()=>{const c=cnv(64,64),x=c.getContext('2d');x.strokeStyle='#7f9fbd';x.lineWidth=4;x.lineCap='round';for(let i=0;i<3;i++){const a=i*Math.PI/3;x.beginPath();x.moveTo(32+Math.cos(a)*22,32+Math.sin(a)*22);x.lineTo(32-Math.cos(a)*22,32-Math.sin(a)*22);x.stroke()}return new THREE.CanvasTexture(c)})();
+const snowG=new THREE.BufferGeometry();{const p=[];for(let i=0;i<500;i++)p.push(83+Math.random()*30,Math.random()*12,-6+Math.random()*10);snowG.setAttribute('position',new THREE.Float32BufferAttribute(p,3))}
+const snow=new THREE.Points(snowG,new THREE.PointsMaterial({map:snowTex,size:.32,transparent:true,depthWrite:false,depthTest:false}));snow.renderOrder=400;scene.add(snow);
 
-        // Photo modal functionality
-        const photoItems = document.querySelectorAll('.photo-item img');
-        photoItems.forEach(photo => {
-            photo.addEventListener('click', () => {
-                const modal = document.createElement('div');
-                modal.className = 'photo-modal';
-                modal.innerHTML = `
-                    <div class="modal-content">
-                        <span class="close-modal">&times;</span>
-                        <img src="${photo.src}" alt="${photo.alt}">
-                    </div>
-                `;
-                document.body.appendChild(modal);
-                
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal || e.target.className === 'close-modal') {
-                        modal.remove();
-                    }
-                });
-            });
-        });
-    </script>
+// ---------- 5. Kuala Lumpur ----------
+spr(20,11,P=>{[[-9,5],[-7.4,8],[-5.8,4.5],[-4.4,9.5],[-2.6,6],[-1,10.5],[1,7],[2.8,10],[4.6,5.5],[6.2,8.5],[8,4.8]].forEach(([x,h],i)=>{P.rect(x,0,1.5,h,i%2?'#cbd6e2':'#dbe3ea',{lw:.035});for(let y=.6;y<h-.3;y+=.7)P.line([[x+.25,y],[x+1.25,y]],{lw:.02,color:'rgba(43,36,32,.3)'})});P.ell(7,9.4,1.2,1.2,C.yel);},128,0,-11,{res:40});
+for(let x=114;x<140;x+=8)flat(8,1.9,P=>{P.rect(-4,0,8,1.9,'#cfc8bd',{ink:false,hc:'rgba(43,36,32,.08)'});P.line([[-4,1.85],[4,1.85]],{lw:.05});P.line([[-4,.05],[4,.05]],{lw:.05});for(let i=0;i<4;i++)P.line([[-3.6+i*2,.95],[-2.6+i*2,.95]],{lw:.07,color:C.white})},x+4,1.3,{ro:1});
+// Petronas Twin Towers
+spr(7,14.5,P=>{const tower=cx=>{const tiers=[[1.25,7.2],[1.05,1.6],[.85,1.3],[.65,1.1],[.45,.9]];let y=0;tiers.forEach(([w,h],i)=>{P.rect(cx-w,y,w*2,h,i%2?'#d7dee6':'#c9d2dc',{lw:.035});for(let k=.35;k<h-.1;k+=.38)P.line([[cx-w+.12,y+k],[cx+w-.12,y+k]],{lw:.015,color:'rgba(43,36,32,.35)'});[-.5,0,.5].forEach(f=>P.line([[cx+f*w,y+.1],[cx+f*w,y+h-.1]],{lw:.015,color:'rgba(43,36,32,.25)'}));y+=h});P.poly([[cx-.12,y],[cx+.12,y],[cx,y+2.2]],'#bfc8d2',{lw:.03});P.ell(cx,y+.5,.14,.14,'#bfc8d2',{lw:.025,hatch:false})};
+ tower(-1.8);tower(1.8);P.rect(-.55,4.3,1.1,.32,'#aeb8c4',{lw:.03});P.poly([[-.55,4.3],[-.15,3.4],[.15,3.4],[.55,4.3]],null,{lw:.03})},125.4,0,-10.5,{res:50}).scale.setScalar(.74);
+// TRX Exchange 106
+spr(3.6,15.5,P=>{P.poly([[-1.3,0],[1.3,0],[1.25,11.5],[.9,13],[.2,14.8],[-.2,14.6],[-.9,12.6],[-1.25,11.3]],'#9fb3c8',{lw:.04});for(let y=.5;y<11.2;y+=.45)P.line([[-1.2,y],[1.2,y]],{lw:.014,color:'rgba(43,36,32,.3)'});P.line([[0,0],[0,14.7]],{lw:.02,color:'rgba(255,255,255,.7)'});P.poly([[-.9,12.6],[-.2,14.6],[0,14.7],[0,11.6],[-1.25,11.3]],'#b7c8da',{lw:.03})},136.8,0,-10.5,{res:50}).scale.setScalar(.74);
+const office=(x,z,w,h,c,band,name,id)=>clk(spr(w+.4,h+1.4,P=>{P.rect(-w/2,0,w,h,c);for(let r=0;r<Math.floor(h/1.05)-1;r++)P.rect(-w/2+.25,.9+r*1.05,w-.5,.45,band,{lw:.03});P.rect(-w/2-.1,h,w+.2,.25,INK,{lw:.03});P.rect(-w/2+.1,h+.25,w-.2,.85,C.white,{lw:.035});P.text(name,0,h+.45,.52,{font:'p'});P.rect(-.4,0,.8,.8,'#3d4d5c',{lw:.03})},x,0,z),id,h+2.2);
+office(121.5,-3,3.4,5.6,C.orange,'#7a4a33','Nudge Malaysia','nudge');office(130.4,-3.4,3.8,8.6,'#3e4b55','#8fd07a','Deloitte','deloitte');
+[[118,-1.3],[134,-1.6],[125.5,-6]].forEach(([x,z])=>spr(3.4,4.6,D.palm,x,0,z));
+const car=spr(2.2,1.2,P=>{P.poly([[-1,.25],[1,.25],[1,.65],[.55,.68],[.3,1.05],[-.6,1.05],[-.85,.68],[-1,.65]],C.red);P.poly([[-.5,.72],[.25,.72],[.15,.98],[-.4,.98]],C.lblue,{lw:.03});P.rect(-1,.45,2,.08,C.white,{lw:.015,hatch:false});P.ell(-.55,.25,.22,.22,'#3a3430');P.ell(.55,.25,.22,.22,'#3a3430')},118,0,1.3);
+
+// ---------- 6. say hi ----------
+hillRow(200,-10,26,4,'#b9dca0');
+spr(.6,4.4,P=>P.rect(-.13,0,.26,4.2,C.brown),199.3,0,-1);
+const arrow=(y,w,c,dir,id,txt,tc)=>clk(spr(w+.8,.9,P=>{const p=dir>0?[[-w/2,0],[w/2,0],[w/2+.4,.35],[w/2,.7],[-w/2,.7]]:[[w/2,0],[-w/2,0],[-w/2-.4,.35],[-w/2,.7],[w/2,.7]];P.poly(p,c);P.text(txt,0,.18,.48,{font:'p',color:tc})},199.3+dir*w/2,y,-.9),id,.4,dir*(w/2+.9));
+arrow(3.5,2,C.red,1,'hi','Contact',C.white);arrow(2.6,1.9,C.blue,1,'skills','Skills',C.white);arrow(1.7,2.1,C.yel,1,'interests','Interests',INK);
+
+[[192,-1.5],[205,-2.5]].forEach(([x,z])=>spr(3,3.3,D.tree(C.green),x,0,z));
+
+// ---------- 6. photos on a clothesline ----------
+hillRow(150,-10,30,4.5,'#b9dca0');hillRow(175,-10.5,30,4,'#a6d18e');[[139.5,-2],[185.5,-2.4]].forEach(([x,z])=>spr(3,3.3,D.tree(C.dgreen),x,0,z));
+const polaroid=(f,cap,w,h)=>P=>{P.rect(-w/2,0,w,h,C.white,{hatch:false,lw:.035});P.photo(IMG[f],-w/2+.14,.62,w-.28,h-.76);P.rect(-w/2+.14,.62,w-.28,h-.76,null,{lw:.02});P.text(cap,0,.2,.26,{font:'p'});P.rect(-.32,h-.12,.64,.26,'rgba(246,196,69,.75)',{ink:false,hatch:false})};
+const lineY=x=>{const seg=((x-141)/14.333)%1;return 5.3-Math.sin(seg*Math.PI)*.55};
+const posts=[141,155.33,169.67,184];const LIFT=[],POSTM=posts.map(x=>spr(.6,5.6,P=>{P.rect(-.1,0,.2,5.4,C.brown);P.ell(0,5.4,.16,.16,C.brown,{lw:.03})},x,0,-2.2,{noPop:1}));
+{const pts=[];for(let i=0;i<=90;i++){const x=141+i/90*43;pts.push(new THREE.Vector3(x,lineY(x),-2.1))}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2b2420,depthTest:false,transparent:true}));l.renderOrder=-200;scene.add(l);LIFT.push(l)}
+const polas=PHOTOS.map(([f,,cap],i)=>{const land=IMG[f]&&IMG[f].width<IMG[f].height?0:1;const w=land?2.5:2.05,h=land?2.35:2.75;const x=142.4+i*2.85;const m=spr(w,h,polaroid(f,cap,w,h),x,0,-2,{pad:.2});m.geometry.translate(0,-h,0);m.position.y=lineY(x)+.05;m.userData.photo=i;m.userData.sw=Math.random()*6;clickables.push(m);
+ LIFT.push(m,spr(.3,.5,P=>{P.rect(-.07,0,.14,.45,C.wood,{lw:.025})},x,lineY(x)-.25,-1.95,{pad:.08}));return m});
+{const st=spr(.8,.8,D.star,141.6,5.9,-1.7,{pad:.15});st.userData.y=st.position.y;stars.photosHint=st;LIFT.push(st)}
+LIFT.forEach(o=>{o.userData.by=o.position.y});const setLift=up=>{LIFT.forEach(o=>{o.position.y=o.userData.by+up;if(o.userData.y!==undefined&&o.userData.base===undefined)o.userData.base=o.userData.y;if(o.userData.base!==undefined)o.userData.y=o.userData.base+up});POSTM.forEach(m=>m.scale.y=(5.4+up)/5.4)};
+const me=spr(2.5,3.1,polaroid(ME[0],ME[1],2.5,3.1),0,0,1,{noPop:1,pad:.2});me.visible=false;me.userData.photo=-1;clickables.push(me);me.renderOrder=950;
+
+// ---------- little acts + easter eggs ----------
+const ball=spr(.6,.6,P=>{P.ell(0,.3,.27,.27,C.white,{hatch:false});P.poly([[-.07,.38],[.07,.38],[.11,.26],[0,.18],[-.11,.26]],INK,{lw:.015})},3.5,0,-3.2,{pad:.1});
+flat(2.2,1,P=>{P.ell(1.1,.5,1.05,.45,'#d6ecfa',{lw:.035,hc:'rgba(74,134,197,.25)'});P.line([[.5,.5],[1.2,.62]],{lw:.03,color:C.white});P.line([[1.3,.35],[1.7,.42]],{lw:.03,color:C.white})},101.5,3.65,{ro:8});
+const honk=spr(1.8,.7,P=>{P.text('beep beep!',0,.15,.48,{color:C.red})},0,0,1.6,{cut:false,noPop:1});
+const snowman=spr(1.8,2.6,P=>{P.ell(0,.55,.55,.52,C.white,{hc:'rgba(74,134,197,.12)'});P.ell(0,1.35,.42,.4,C.white,{hc:'rgba(74,134,197,.12)'});P.ell(0,2.0,.32,.3,C.white,{hc:'rgba(74,134,197,.12)'});P.ell(-.1,2.05,.04,.04,INK,{ink:false,hatch:false});P.ell(.1,2.05,.04,.04,INK,{ink:false,hatch:false});P.poly([[0,1.97],[.3,1.93],[0,1.9]],C.orange,{lw:.02});P.line([[-.38,1.4],[-.8,1.75]],{lw:.045,color:C.brown});P.line([[.38,1.4],[.8,1.72]],{lw:.045,color:C.brown});P.poly([[-.33,1.68],[.33,1.68],[.33,1.78],[-.33,1.78]],C.red,{lw:.03});P.poly([[.1,1.7],[.25,1.7],[.3,1.3],[.16,1.3]],C.red,{lw:.03});[1.2,1.4].forEach(y=>P.ell(0,y,.04,.04,INK,{ink:false,hatch:false}))},105.4,0,.4);
+const songkok=spr(.8,.4,P=>{P.poly([[-.3,0],[.3,0],[.27,.3],[-.27,.3]],'#1d1a18',{lw:.035,hc:'rgba(255,255,255,.06)'});P.line([[-.24,.27],[.24,.27]],{lw:.02,color:'#555'})},105.4,2.28,.45,{noPop:1,pad:.1});songkok.visible=false;
+snowman.userData.egg=()=>{songkok.visible=!songkok.visible;eggT.songkok=clock.getElapsedTime()};clickables.push(snowman);
+const eggT={};
+kite.userData.egg=()=>{eggT.kite=clock.getElapsedTime()};planeArt.userData.egg=()=>{eggT.plane=clock.getElapsedTime()};
+const curtain=side=>spr(6,14,P=>{P.poly([[-3,0],[3,0],[3,14],[-3,14]],'#b8332a',{hc:'rgba(43,36,32,.14)'});for(let i=0;i<6;i++){const x=-2.5+i;P.line([[x,0],[x+.15*side,7],[x,14]],{lw:.04,color:'rgba(43,36,32,.45)'})}P.poly([[side>0?-3:2.2,6],[side>0?-2.2:3,6],[side>0?-2.3:2.3,6.6],[side>0?-3:2.3,6.6]],GOLD,{lw:.03})},0,0,6,{noPop:1});
+const curL=curtain(1),curR=curtain(-1);
+const valance=spr(22,1.6,P=>{const pts=[[-11,1.6],[11,1.6]];for(let i=22;i>=0;i--)pts.push([-11+i,i%2?.2:.55]);P.poly(pts,'#a02a22');P.line([[-11,.45],[11,.45]],{lw:.06,color:GOLD})},0,0,6.1,{noPop:1});
+[curL,curR,valance].forEach(m=>{m.visible=false;m.renderOrder=900});
+let GPtint=new THREE.Color(),tintC=new THREE.Color(),tintD=new THREE.Color();
+const TINT=[[-8,'#ffe9cc'],[20,'#fffaf0'],[46,'#fff3df'],[60,'#dfeefc'],[80,'#e6edf6'],[86,'#eceef2'],[110,'#e9edf1'],[116,'#fff0d4'],[135,'#ffe6c2'],[140,'#fff1dc'],[150,'#ffe0c0'],[160,'#ffe6c8'],[175,'#fff0dc'],[184,'#ffe6c8'],[191,'#ffd8c0'],[199,'#f6c9b6']];
+const tintAt=X=>{let i=0;while(i<TINT.length-2&&X>TINT[i+1][0])i++;const[a,ca]=TINT[i],[b,cb]=TINT[i+1];const f=Math.min(1,Math.max(0,(X-a)/(b-a)));return tintC.set(ca).lerp(tintD.set(cb),f)};
+const pointer={x:0,y:0,on:false};
+addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.on=true});addEventListener('pointerdown',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.on=true});
+const plZ=new THREE.Plane(new THREE.Vector3(0,0,1),-3.6),pHit=new THREE.Vector3();let idleT=0,armAim=0;
+
+// ---------- story timeline ----------
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*ease(t);
+const PLANE0=55,PLANE1=84;
+const planeX=X=>X<PLANE0?PLANE0:X>PLANE1?PLANE1:X;
+const planeY=X=>X<58?0:X<65?8*ease((X-58)/7):X<76?8+Math.sin((X-65)*.6)*.25:X<82?8*(1-ease((X-76)/6)):0;
+stairs.position.set(PLANE0+DOOR-1.05,0,2.9);stairs2.position.set(PLANE1+DOOR+1.05,0,2.9);
+const state=X=>{
+ if(X<46.6)return{m:'bike',x:X};
+ if(X<52.5)return{m:'walk',v:'plain',x:lerp(47,PLANE0+DOOR-2.1,(X-46.6)/5.9),y:0};
+ if(X<54)return{m:'walk',v:'plain',x:lerp(PLANE0+DOOR-2.1,PLANE0+DOOR,(X-52.5)/1.5),y:lerp(0,1.12,(X-52.5)/1.5)};
+ if(X<55)return{m:'enter',v:'plain',x:PLANE0+DOOR,y:1.12,k:1-(X-54)};
+ if(X<84)return{m:'plane'};
+ if(X<84.6)return{m:'enter',v:'cold',x:PLANE1+DOOR,y:1.12,k:(X-84)/.6};
+ if(X<86)return{m:'walk',v:'cold',x:lerp(PLANE1+DOOR,PLANE1+DOOR+2.1,(X-84.6)/1.4),y:lerp(1.12,0,(X-84.6)/1.4)};
+ if(X<88.6)return{m:'shiver',v:X<88?'cold':'winter',x:PLANE1+DOOR+2.1,y:0,puff:X>87.2?(X-87.2)/1.4:0};
+ const x=Math.min(197,PLANE1+DOOR+2.1+(X-88.6));
+ if(X<113)return{m:'walk',v:'winter',x,y:0};
+ if(X<114.6)return{m:'shiver',v:X<113.8?'winter':'summer',x,y:0,puff:(X-113)/1.6,still:1};
+ return{m:'walk',v:'summer',x,y:0}};
+
+let W=0,H=0,zf=1;
+const resize=()=>{W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.fov=W/H<1?58:42;zf=W/H<1?Math.min(1.35,.8/(W/H)):1;camera.updateProjectionMatrix();setLift(W/H<1?2.6:0)};
+const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
+
+// ---------- picking ----------
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let hovered=null;
+const pick=e=>{ptr.set(e.clientX/W*2-1,-(e.clientY/H)*2+1);ray.setFromCamera(ptr,camera);let best=null;for(const h of ray.intersectObjects(clickables,false)){const cv=h.object.userData.cv;if(!h.uv||!cv)continue;const px=Math.floor(h.uv.x*cv.width),py=Math.floor((1-h.uv.y)*cv.height);const a=cv.getContext('2d').getImageData(Math.min(cv.width-1,px),Math.min(cv.height-1,py),1,1).data[3];if(a>40&&(!best||h.object.renderOrder>best.renderOrder))best=h.object}return best};
+$('c').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const o=pick(e);if(o!==hovered){if(hovered)hovered.scale.setScalar(1);hovered=o;if(o)o.scale.setScalar(1.04);$('c').style.cursor=o?'pointer':'default'}});
+let down=null;$('c').addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+$('c').addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;const o=pick(e);if(!o)return;if(o.userData.photo!==undefined){openPhoto(o.userData.photo<0?ME:PHOTOS[o.userData.photo]);return}if(o.userData.egg)o.userData.egg();if(o.userData.card)setTimeout(()=>openCard(o.userData.card),o.userData.egg&&!reduce?750:0)});
+
+// ---------- loop ----------
+const cap=$('cap'),head=$('head'),cname=$('cname');let capWant='',capShown='',capAt=-9,capBusy=false,introOn=null,headTimer=0;
+const showHead=(a,b,c,ms)=>{$('hS').textContent=a;$('hT').textContent=b;$('hU').textContent=c;head.classList.add('on');clearTimeout(headTimer);if(ms)headTimer=setTimeout(()=>head.classList.remove('on'),ms)};const clock=new THREE.Clock();const tmp=new THREE.Vector3();
+let lastMove=-9,cur=XMIN,camX=XMIN,camY=3.4,lastC=-1,prevBX=2;
+const frame=()=>{const time=clock.getElapsedTime();const tgt=XMIN+Math.min(1,Math.max(0,scrollY/maxScroll()))*(XMAX-XMIN);if(tgt!==cur){lastMove=time}cur=tgt;const X=cur;
+ const S=state(X);const moving=time-lastMove<.18;
+ const px=planeX(X),py=planeY(X),pitch=X>58&&X<65?.12*Math.sin((X-58)/7*Math.PI):X>76&&X<82?-.08*Math.sin((X-76)/6*Math.PI):0;
+ planeG.position.set(px,py,2.6);planeG.rotation.z=pitch+(reduce?0:Math.sin(time*1.3)*.01*(py>0?1:0));
+ stairs.visible=X<57;stairs2.visible=X>82.5;
+ planeSh.position.set(px,.02,2.6);planeSh.scale.setScalar(1/(1+py*.25));
+ face.visible=S.m==='plane';if(face.visible){face.position.set(px+WIN-.02,py+1.45,2.75);face.rotation.z=planeG.rotation.z}
+ bike.position.x=S.m==='bike'?S.x:46.6;
+ const spin=-(bike.position.x-2)/.46;wB.rotation.z=spin;wF.rotation.z=spin;
+ bike.position.y=S.m==='bike'&&moving&&!reduce?Math.abs(Math.sin(time*18))*.03:0;
+ bikeSh.position.set(bike.position.x,.02,3.6);
+ let fx,fy,anchor;
+ const wt=reduce?0:time*7,walking=S.m==='walk'&&moving;
+ if(S.m==='bike'){pupVis(true);pBody.material.map=bodyTex.helmet;const wv=X>11.6&&X<15.2?Math.sin((X-11.6)/3.6*Math.PI):0;placePup(bike.position.x-.3,.95+bike.position.y,3.66,.72,345,1.1+wv*(1.6+Math.sin(time*12)*.35),.75,0);fx=X-.3;fy=0;anchor=[S.x+.2,3.6]}
+ else if(S.m==='plane'){pupVis(false);fx=px+WIN;fy=py;anchor=[px+WIN,py+2.6]}
+ else{pupVis(true);const k=S.k??1;
+  pBody.material.map=bodyTex[S.v==='plain'||S.v==='cold'?'plain':S.v];
+  const sh=S.m==='shiver'&&!S.still&&!reduce?Math.sin(time*60)*.04:0;
+  const sw=walking?Math.sin(wt)*.05:Math.sin(time*1.5)*.015;const bob=walking?Math.abs(Math.sin(wt))*.08:0;
+  const aF=walking?.25+Math.sin(wt)*.4:S.m==='shiver'?.9:.15+Math.sin(time*1.2)*.05,aB=walking?-.15-Math.sin(wt)*.35:S.m==='shiver'?.7:-.1;
+  let aF2=aF,aB2=aB,sw2=sw,bob2=bob;
+  if(X>100.5&&X<102.3){const f=Math.sin((X-100.5)/1.8*Math.PI);sw2=.55*f;aF2=2.4*f+aF*(1-f);aB2=2*f;bob2=.15*f}
+  if(X>194){const f=Math.min(1,(X-194)/2.2);const e=f*f*(3-2*f);sw2=-.5*e;aF2=-.1*e+aF*(1-e);aB2=.1*e+aB*(1-e)}
+  if(idleT>.6&&pointer.on&&S.m==='walk'&&X<194&&!(X>100.5&&X<102.3)){ray.setFromCamera(ptr.set(pointer.x/W*2-1,-(pointer.y/H)*2+1),camera);if(ray.ray.intersectPlane(plZ,pHit)){const dx=pHit.x-(S.x+.24),dy=pHit.y-(1.25+S.y+1.55);armAim+=(Math.max(-.6,Math.min(2.9,Math.atan2(dx,-dy)))-armAim)*.15;aF2=armAim;sw2=Math.max(-.08,Math.min(.08,dx*.02))}}else armAim=aF2;
+  placePup(S.x+sh,1.25+S.y+bob2,S.m==='enter'?2.85:3.6,Math.max(.01,k),S.m==='enter'?270:360,aF2,aB2,sw2);
+  if(k<1){rodC.visible=rodB.visible=rodF.visible=slot.visible=false}
+  fx=S.x;fy=S.y;anchor=[S.x+.25,S.y+1.25+3.1]}
+ puff.visible=S.m==='shiver'&&S.puff>0&&S.puff<1;if(puff.visible){const p=S.puff;puff.position.set(S.x,S.y-.2,3.9);puff.scale.setScalar(.4+Math.sin(p*Math.PI)*1)}
+ // camera follows the hero
+ camX=fx;const klB=W/H<1?0:Math.min(1,Math.max(0,(X-113)/4),Math.max(0,(138-X)/4));camY=4.1+fy*.9+klB*1.2;
+ camera.position.set(camX,camY,13.5*zf*(1+klB*.32));camera.lookAt(camX,camY-1.9+(zf-1)*9,0);
+ if(!reduce){kite.position.y=6.6+Math.sin(time*1.1)*.2;kite.rotation.z=Math.sin(time*.8)*.08;
+  clouds.forEach((c,i)=>{c.position.x=c.userData.x+Math.sin(time*.15+i)*.8});
+  const a=snow.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-.02;if(y<0)y=12;a.setY(i,y)}a.needsUpdate=true;
+  car.position.x=114+((time*2)%26);
+  for(const k in stars){const s=stars[k];s.position.y=s.userData.y+Math.sin(time*2.4+s.position.x)*.12;s.rotation.z=Math.sin(time*1.5+s.position.x)*.25}}
+ idleT=moving?0:idleT+1/60;
+ if(!reduce)polas.forEach(m=>{m.rotation.z=Math.sin(time*1.3+m.userData.sw)*.05});
+ {const on=X>195.2&&X<197.9;me.visible=on;if(on){const f=Math.min(1,(X-195.2)/1.6),e=1-Math.pow(1-f,3),mob=W/H<1;me.position.set(camX+(mob?-1.9:-5.1),(mob?5.6:2.4)+(1-e)*7,1);me.rotation.z=(1-e)*.6-.08}}
+ {const f=Math.min(1,Math.max(0,(X-1.2)/4.5));ball.position.set(3.5+f*5,0,-3.2+f*10.5);ball.rotation.z=-f*14;ball.renderOrder=Math.round(ball.position.z*100);ball.visible=f<1}
+ honk.visible=!reduce&&(time%3)<.8;honk.position.set(car.position.x+.6,1.5,1.6);
+ if(eggT.kite!==undefined){const f=(time-eggT.kite)/.9;if(f<1)kite.rotation.z+=Math.PI*2*(f*f*(3-2*f));}
+ {const f=eggT.plane!==undefined?(time-eggT.plane)/1.1:1;planeArt.scale.y=f<1?Math.cos(f*Math.PI*2):1;face.scale.y=planeArt.scale.y}
+ if(eggT.songkok!==undefined){const f=Math.min(1,(time-eggT.songkok)/.4);songkok.scale.setScalar(.3+.7*f+Math.sin(f*Math.PI)*.3)}
+ {const tc=tintAt(X);BP.material.color.copy(tc);scene.background.copy(tc).multiply(GPtint.set('#fbf6ea'));GP.material.color.set('#ffffff').lerp(tc,.55)}
+ {const on=X>193;[curL,curR,valance].forEach(m=>m.visible=on);if(on){const cf0=Math.min(1,(X-193)/3),cf=cf0*cf0*(3-2*cf0);const hw=Math.tan(camera.fov*Math.PI/360)*(camera.position.z-6)*camera.aspect;
+  ray.setFromCamera(ptr.set(0,1),camera);const vp=new THREE.Plane(new THREE.Vector3(0,0,1),-6.1);let topY=12;if(ray.ray.intersectPlane(vp,pHit))topY=pHit.y;
+  const vs=Math.max(hw/9,.25);valance.scale.set(vs,vs,1);valance.position.set(camX,topY-1.6*vs+(1-cf)*2,6.1);
+  const close=Math.min(1,Math.max(0,(X-197.2)/2.4)),cl=close*close*(3-2*close);const sc=Math.max(hw/6,(topY+1)/14),cw=3*sc,inner=hw*(W/H<1?.96:.8)*(1-cl)-.05*cl;$('endBox').classList.toggle('on',close>.97);if(close>.5)head.classList.remove('on');curL.scale.set(sc,sc,1);curR.scale.set(sc,sc,1);
+  curL.position.set(camX-(hw+cw+.5)+cf*(hw+.5-inner),0,6);curR.position.set(camX+(hw+cw+.5)-cf*(hw+.5-inner),0,6)}}
+ {const hw=Math.tan(camera.fov*Math.PI/360)*13.5*zf*camera.aspect+2;for(const m of POP){const u=m.userData;if(u.done)continue;if(reduce){u.done=1;continue}
+  if(u.pt===undefined){if(Math.abs(m.position.x-camX)<hw-m.position.z*.5){u.pt=time}else{m.material.opacity=0;continue}}
+  const f=Math.min(1,(time-u.pt)/.55),e=1-Math.pow(1-f,3);m.material.opacity=Math.min(1,f*1.8);m.scale.y=.1+.9*e+Math.sin(f*Math.PI)*.14;if(f>=1){u.done=1;m.scale.y=1;m.material.opacity=1}}}
+ // caption + headings
+ let si=0;SONG.forEach((s2,i)=>{if(X>=s2[0]-.3)si=i});const t=SONG[si][1];const now=time;
+ if(t!==capWant){capWant=t}
+ if(capWant!==capShown&&now-capAt>1.1&&!capBusy){capBusy=true;cap.classList.remove('on');setTimeout(()=>{cap.textContent=capWant;capShown=capWant;capAt=clock.getElapsedTime();cap.classList.add('on');capBusy=false},reduce?0:420)}
+ let ci=0;CHAPTERS.forEach((c,i)=>{if(X>=c[0]-.2)ci=i});if(ci!==lastC){lastC=ci;dots.forEach((b,i)=>b.classList.toggle('on',i===ci));cname.textContent=CHAPTERS[ci][1];if(ci>0)showHead('chapter '+(ci+1),CHAPTERS[ci][1],'',2800)}
+ const intro=X<XMIN+2.5;if(intro!==introOn){introOn=intro;if(intro)showHead('a wayang kulit story','Adam Zakwan Zulkifli','CS, Economics & Psychology · Boston University',0);else if(lastC===0)head.classList.remove('on')}
+ renderer.render(scene,camera);requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+$('loading').classList.add('done');
+}
+}
+</script>
 </body>
 </html>
