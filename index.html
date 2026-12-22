@@ -26,7 +26,7 @@
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:19px/1.45 'Patrick Hand',cursive;overflow-x:clip}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-#spacer{height:2000vh}
+#spacer{height:2250vh}
 .hand{border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fffdf7}
 #cap{position:fixed;z-index:4;left:50%;bottom:58px;transform:translateX(-50%);width:max-content;max-width:min(560px,90vw);text-align:center;font-size:20px;line-height:1.25;color:var(--ink);background:rgba(251,246,234,.92);padding:3px 14px;border-radius:14px 10px 16px 12px;opacity:0;transition:opacity .45s;pointer-events:none}
 #cap.on{opacity:1}
@@ -49,6 +49,7 @@ body{background:var(--paper);color:var(--ink);font:19px/1.45 'Patrick Hand',curs
 #endBox b{display:block;font:700 44px/1 'Caveat',cursive}
 #endBox span{display:block;margin:4px 0 14px;color:#7a6e64}
 .dl{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;font:inherit;font-size:21px;color:#fff;background:var(--red);border:2.5px solid var(--ink);border-radius:14px 18px 12px 16px;text-decoration:none;cursor:pointer;box-shadow:2px 4px 0 var(--ink)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:19px;color:#fff;background:#c2402e;border:2.5px solid var(--ink);border-radius:14px 18px 12px 16px;text-decoration:none;box-shadow:2px 3px 0 var(--ink)}.go:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--ink)}.go:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 .dl:active{transform:translate(1px,2px);box-shadow:1px 2px 0 var(--ink)}
 .dl:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 #visits{display:block;font-size:15px;color:#7a6e64}
@@ -74,6 +75,7 @@ body{background:var(--paper);color:var(--ink);font:19px/1.45 'Patrick Hand',curs
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.thumbs img{margin:0;border-width:4px;transform:none}
 .x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font:30px 'Caveat',cursive;color:var(--ink);cursor:pointer}
 .x:focus-visible{outline:2px dashed var(--ink)}
+#card h3{font:30px/1.05 'Caveat',cursive;margin:0}.item+.item{margin-top:20px;padding-top:16px;border-top:2px dashed var(--ink)}
 #text .note{width:min(720px,100%);transform:none}
 #text section{margin-top:16px}
 #text h3{font:30px/1.05 'Caveat',cursive;margin:10px 0 0}
@@ -83,6 +85,7 @@ a{color:var(--red)}
 @media(max-height:520px) and (orientation:landscape){#head{top:calc(8px + env(safe-area-inset-top));padding:4px 18px 8px}#head b{font-size:34px}#head small,#head span{font-size:14px}#head span{margin-top:2px}#cap{font-size:16px;bottom:calc(46px + env(safe-area-inset-bottom))}#crumbs{font-size:15px;bottom:calc(2px + env(safe-area-inset-bottom))}#dots button{height:38px}#endBox{padding:10px 20px 12px;top:44%}#endBox b{font-size:30px}#endBox span{font-size:15px;margin:2px 0 8px;max-width:60vw;margin-inline:auto}.dl{min-height:40px;font-size:18px}}
 @media(min-width:1800px){#cap{font-size:24px}#crumbs{font-size:20px}#head b{font-size:80px}#endBox.on{transform:translate(-50%,-50%) scale(1.25) rotate(-1deg)}}
 @media(max-width:600px){#cap{font-size:17px;bottom:calc(56px + env(safe-area-inset-bottom))}#cname{min-width:6.5em;font-size:15px}#dots button{width:24px}.note{padding-left:46px}.note::after{left:30px}}
+@media(max-width:350px){#dots button{width:20px}}
 @media(prefers-reduced-motion:reduce){#cap,#head,#loading{transition:none}}
 </style>
 </head>
@@ -104,8 +107,8 @@ a{color:var(--red)}
 // "Allow adding visitor counts on your website" in its settings, and put the code here, e.g. 'adamzakwan'.
 const GOAT='azakwanzul';
 const CONTACT={email:'adamzak1@bu.edu',linkedin:'https://www.linkedin.com/in/adam-zakwan-zulkifli'};
-const XMIN=-8,XMAX=200.5;
-const CHAPTERS=[[XMIN,'Kota Bharu'],[25,'KYUEM'],[47,'The flight'],[84,'Boston'],[113,'Kuala Lumpur'],[138,'Photos'],[184,'Say hi']];
+const XMIN=-8,XMAX=226.5;
+const CHAPTERS=[[XMIN,'Kota Bharu'],[25,'KYUEM'],[47,'The flight'],[84,'Boston'],[113,'Kuala Lumpur'],[138,'My projects'],[164,'Photos'],[210,'Say hi']];
 const PHOTOS=[['bridge','Golden Gate, golden hour','Golden Gate'],['canyon','Moonrise over the canyon','Canyon moonrise'],['sunset','Sunset ride','Sunset ride'],['geese','Geese at dusk','Geese at dusk'],['road','The open road','Open road'],['desert','Desert mirror','Desert mirror'],['sky','Skywriting with friends','Skywriting'],['alley','Lanterns in Chinatown','Lantern alley'],['dune','Evolution, on a sand dune','Evolution'],['windshield','Golden hour through the windshield','Windshield view'],['peaks','Snow on the desert peaks','Desert peaks'],['heli','Helicopter over the hills','Over the hills'],['harbor','Harbor afternoon','Harbor'],['hill','Sunset from the hilltop','Hilltop sunset'],['brooklyn','Brooklyn Bridge at golden hour','Brooklyn Bridge']];
 const ME=['adam','the real Adam :)','the real Adam :)'];
 const IMG={};
@@ -119,24 +122,31 @@ plane:{s:2,t:'Yayasan Khazanah Global Scholar',k:'Scholarship',p:'After A-Levels
 bu:{s:3,t:'Boston University',k:'Expected May 2028',b:['B.A. Computer Science and Economics','B.A. Psychology','Cumulative GPA 3.76, Dean\'s List all semesters','Yayasan Khazanah Global Scholar']},
 bucg:{s:3,t:'BU Consulting Group',k:'Casing Analyst · Feb to May 2025',p:'Completed a semester-long consulting programme focused on structured problem-solving, case analysis and professional communication, through weekly case practice and alumni-led sessions.'},
 namsa:{s:3,t:'NAMSA',k:'National Assembly of Malaysian Students in America · Programs Officer · Mar 2025 to Apr 2026',p:'Coordinated logistics and on-site execution for the NAMSA Networking Dinner and Summit, managing vendors and stakeholders and preparing formal planning and post-event documentation.'},
-econ:{s:3,t:'Class projects',k:'Empirical Economics II, Boston University · Sep to Dec 2025',p:'Immigration status and weekly hours worked in the U.S. (2018 to 2024). Analysed 470,000+ observations from pooled IPUMS CPS ASEC microdata (2018 to 2024) to compare weekly hours worked by immigrant and native-born workers. Built linear, log-linear and interaction OLS models in Stata and wrote a full empirical paper with regression tables, diagnostics and policy interpretation.'},
+econ:{s:3,t:'Class projects',k:'Economics at Boston University',items:[
+ {t:'Indonesia Trade Atlas',k:'EC 391 International Trade · Group project · Fall 2026',img:'atlas',alt:'Home page of the Indonesia Trade Atlas, with a map of Indonesia and key figures',p:'A website briefing on Indonesia\'s trade and foreign investment, built with five classmates. Eight sections with interactive charts cover the economy, trade patterns, comparative advantage, value chains, FDI and trade policy, ending with a case study of the nickel ore export ban. I wrote the section on openness and trade patterns.',links:[['Open the atlas','https://claude.ai/artifact/HNvZa6DVtvZF7C1keT4H3X']]},
+ {t:'Immigration status and weekly hours worked',k:'EC 204 Empirical Economics II · Sep to Dec 2025',p:'An empirical paper on immigrant and native-born workers in the U.S. (2018 to 2024), using 470,000+ observations from IPUMS CPS ASEC microdata. Built linear, log-linear and interaction OLS models in Stata, with regression tables, diagnostics and policy interpretation.'}]},
 nudge:{s:4,t:'Nudge Malaysia',k:'Intern, Behavioral Economics · Kuala Lumpur · Jun to Aug 2025',b:['Designed behavioral interventions to support digital adoption among microentrepreneurs, using survey data in Excel and Tableau to find adoption barriers and propose fixes (simplified onboarding, peer testimonials, social norms framing)','Analysed Malaysia\'s position in the IMD World Competitiveness Ranking, linking macro-financial indicators with World Bank, DOSM and Bursa Malaysia data']},
 deloitte:{s:4,t:'Deloitte',k:'Technology & Transformation Intern · Kuala Lumpur · Jun to Aug 2026',b:['Researched how a national economic development plan and an SME development agency\'s objectives align with an SME IPO-readiness programme; co-authored a 50+ page report on its structure and proposed graduation themes','Evaluated prospective SME participants\' profiles and financials for an international market-expansion programme and engaged companies on participation, helping secure two companies\' enrollment','Analysed post-session survey data in Excel and built a project tracker to coordinate one-on-one advisory sessions','Ran secondary market research across Europe, Indonesia and Vietnam and turned findings into decks for market-entry assessments']},
-skills:{s:6,t:'Skills',k:'Core and technical',b:['Market research, data analysis, financial analysis','Stakeholder engagement, project coordination','Report writing, presentation development','Microsoft Office, Stata, Tableau, Python, SQL, HTML, CSS, JavaScript']},
-next:{s:6,t:'What\'s next',k:'Summer 2027',p:'Looking for a Summer 2027 internship in strategy and consulting, investments or investment banking in Malaysia. If your team solves business problems, works on deals or thinks about the Malaysian economy, I would love to chat.'},
-interests:{s:6,t:'Research interests',k:'What I like to work on',b:['Macroeconomics','Financial markets','Education policy','Public policy','Behavioral economics']},
-hi:{s:6,t:'Get in touch',k:'Contact',contact:true}
+mvm:{s:5,t:'Model vs Me',k:'Statistics · Python, NumPy, PuLP',img:'mvm',alt:'Model vs Me home page: I built a model to beat me at fantasy football',p:'A statistics-first Fantasy Premier League model, tested all season against my own picks. It replays every match 4,000 times from its chances, and the site also shows which popular ideas failed a proper test.',links:[['Open Model vs Me','https://azakwanzul.github.io/model-vs-me/']]},
+kata:{s:5,t:'Kata',k:'Learning games · HTML, CSS, JavaScript',img:'kata',alt:'Three Kata screens: a Mandarin question, the home screen and a map question',p:'Six short learning games: Spanish, French, Mandarin, Japanese, Arabic and Geography. Questions adapt so that about half your answers are right, and spaced repetition decides when a word comes back. My copy opens with a code, so the link goes to a tour of how it works.',links:[['See how Kata works','https://github.com/azakwanzul/kata#readme']]},
+gallery:{s:5,t:'The Adam Zakwan Collection',k:'Photo story · HTML, CSS, JavaScript',img:'gallery',alt:'Title page of the photo gallery with three polaroids',p:'My photos as a story you scroll through, drawn in the same sketchbook style as this site.',links:[['Open the gallery','https://azakwanzul.github.io/adam-gallery/']]},
+ice:{s:5,t:'Miracle on Ice',k:'Video game · TypeScript',img:'ice',alt:'Miracle on Ice title screen in pixel art',p:'A 5-on-5 arcade ice hockey game in pixel art. Win or lose, every match pays coins to train your team and climb an endless ladder of tougher opponents. Plays on a phone held sideways, or with a keyboard, mouse or gamepad.',links:[['Play Miracle on Ice','miracle-on-ice/']]},
+skills:{s:7,t:'Skills',k:'Core and technical',b:['Market research, data analysis, financial analysis','Stakeholder engagement, project coordination','Report writing, presentation development','Microsoft Office, Stata, Tableau, Python, SQL, HTML, CSS, JavaScript']},
+next:{s:7,t:'What\'s next',k:'Summer 2027',p:'Looking for a Summer 2027 internship in strategy and consulting, investments or investment banking in Malaysia. If your team solves business problems, works on deals or thinks about the Malaysian economy, I would love to chat.'},
+interests:{s:7,t:'Research interests',k:'What I like to work on',b:['Macroeconomics','Financial markets','Education policy','Public policy','Behavioral economics']},
+hi:{s:7,t:'Get in touch',k:'Contact',contact:true}
 };
-const SONG=[[XMIN,'Hi! I\'m Adam, as a wayang kulit puppet. Scroll to start the ride.'],[-4.5,'Growing up, I played soccer, badminton and field hockey. Tap the field.'],[2.6,'Watch out for that ball!'],[5,'This is Kota Bharu, the capital of Kelantan. I grew up here.'],[10,'I started KERIS here. Tap the sparkles: the house, the market, the kite.'],[12.2,'Hi, makcik! *waves*'],[13.4,'Parking my EX5 here. Looks like rain...'],[16.5,'Uh oh, monsoon season. Umbrella out!'],[21,'Splish, splash. Walking it is!'],[27,'After high school, a scholarship took me to KYUEM. Tap the college.'],[39,'Next stop: the airport!'],[41.6,'Packing: songkok, sambal and my BU letter.'],[46.6,'Up the stairs I go!'],[55,'Seatbelt on. Next stop: Boston!'],[63,'A Yayasan Khazanah scholarship. Tap the plane.'],[72,'Long flight... are we there yet?'],[84,'Landed! Brr... it\'s freezing.'],[88.2,'Much better. Quick call home first...'],[89.4,'"Mak, it\'s snowing!"'],[91.6,'Hello, Boston!'],[92,'Boston University: CS, Economics and Psychology. Tap the buildings.'],[100.3,'Whoa! Icy...'],[104,'My research happens in my class projects. Tap the classroom.'],[109.6,'Late nights with Stata and coffee.'],[112.8,'Summer! Flying back home to Kuala Lumpur.'],[117,'Hello, Merdeka 118, Petronas Twin Towers and TRX!'],[120,'Two internships so far. Tap the offices.'],[138.5,'Off the clock, I love taking photos.'],[143,'Tap any polaroid to see it big.'],[157,'Skywriting with friends was a good day.'],[167,'From the desert to the sea to New York. Keep going!'],[185,'Next up: a Summer 2027 internship in strategy, consulting or finance.'],[193,'Tap a sign to see what\'s next or say hi. Terima kasih!'],[196,'Oh, and this is the real me. Hi!'],[197.4,'Closing the curtain...']];
+const SONG=[[XMIN,'Hi! I\'m Adam, as a wayang kulit puppet. Scroll to start the ride.'],[-4.5,'Growing up, I played soccer, badminton and field hockey. Tap the field.'],[2.6,'Watch out for that ball!'],[5,'This is Kota Bharu, the capital of Kelantan. I grew up here.'],[10,'I started KERIS here. Tap the sparkles: the house, the market, the kite.'],[12.2,'Hi, makcik! *waves*'],[13.4,'Parking my EX5 here. Looks like rain...'],[16.5,'Uh oh, monsoon season. Umbrella out!'],[21,'Splish, splash. Walking it is!'],[27,'After high school, a scholarship took me to KYUEM. Tap the college.'],[39,'Next stop: the airport!'],[41.6,'Packing: songkok, sambal and my BU letter.'],[46.6,'Up the stairs I go!'],[55,'Seatbelt on. Next stop: Boston!'],[63,'A Yayasan Khazanah scholarship. Tap the plane.'],[72,'Long flight... are we there yet?'],[84,'Landed! Brr... it\'s freezing.'],[88.2,'Much better. Quick call home first...'],[89.4,'"Mak, it\'s snowing!"'],[91.6,'Hello, Boston!'],[92,'Boston University: CS, Economics and Psychology. Tap the buildings.'],[100.3,'Whoa! Icy...'],[104,'My research happens in my class projects. Tap the classroom.'],[109.6,'Late nights with Stata and coffee.'],[112.8,'Summer! Flying back home to Kuala Lumpur.'],[117,'Hello, Merdeka 118, Petronas Twin Towers and TRX!'],[120,'Two internships so far. Tap the offices.'],[139,'Welcome to my pasar malam, a night market of things I built.'],[143.4,'Tap a stall to see the project.'],[148.8,'Six learning games. My streak is on the line.'],[154,'More photos live in this one.'],[159.4,'And a hockey game. Yes, from a kid from Kelantan.'],[164.5,'Off the clock, I love taking photos.'],[169,'Tap any polaroid to see it big.'],[183,'Skywriting with friends was a good day.'],[193,'From the desert to the sea to New York. Keep going!'],[211,'Next up: a Summer 2027 internship in strategy, consulting or finance.'],[219,'Tap a sign to see what\'s next or say hi. Terima kasih!'],[222,'Oh, and this is the real me. Hi!'],[223.4,'Closing the curtain...']];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const contactHTML=()=>`<form id="hiForm" class="hiForm"><label for="hiMsg">Leave Adam a note</label><textarea id="hiMsg" maxlength="600" rows="3" placeholder="Hi Adam, I found your site and..."></textarea><label for="hiFrom">Your name or email (optional)</label><input id="hiFrom" maxlength="120" autocomplete="email"><button class="dl" type="submit">Send note</button><small id="hiStatus" aria-live="polite"></small></form><ul><li>Email: <a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li><li>LinkedIn: <a href="${esc(CONTACT.linkedin)}">linkedin.com/in/adam-zakwan-zulkifli</a></li></ul>`;
-const bodyHTML=c=>c.contact?contactHTML():c.p?`<p>${esc(c.p)}</p>`:`<ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+const partHTML=(c,pics)=>`${pics&&c.img?`<img src="projects/${esc(c.img)}.jpg" alt="${esc(c.alt)}" width="900" height="600">`:''}${c.p?`<p>${esc(c.p)}</p>`:''}${c.b?`<ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(c.links||[]).map(([l,u])=>`<p><a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></p>`).join('')}`;
+const bodyHTML=(c,pics=true)=>c.contact?contactHTML():c.items?c.items.map(x=>`<div class="item"><h3>${esc(x.t)}</h3><p class="k">${esc(x.k)}</p>${partHTML(x,pics)}</div>`).join(''):partHTML(c,pics);
 const $=id=>document.getElementById(id);
 const card=$('card'),text=$('text');
 let lastFocus=null,onSeen=()=>{};
 const openPhoto=([f,cap])=>{$('cardT').textContent=cap;$('cardK').textContent='Photo by Adam';if(f==='adam')$('cardK').textContent='Hi from the Golden Gate Bridge';$('cardB').innerHTML=`<img src="photos/${esc(f)}.jpg" alt="${esc(cap)}">`;lastFocus=document.activeElement;card.classList.add('open');card.querySelector('.x').focus()};
-const openCard=id=>{const c=CARDS[id];if(!c)return;setTimeout(()=>{if(id==='hi')wireHi()},0);$('cardT').textContent=c.t;$('cardK').textContent=c.k;$('cardB').innerHTML=bodyHTML(c);lastFocus=document.activeElement;card.classList.add('open');card.querySelector('.x').focus();onSeen(id)};
+const openCard=id=>{const c=CARDS[id];if(!c)return;setTimeout(()=>{if(id==='hi')wireHi()},0);$('cardT').textContent=c.t;$('cardK').textContent=c.k;$('cardB').innerHTML=bodyHTML(c);lastFocus=document.activeElement;card.classList.add('open');card.firstElementChild.scrollTop=0;card.querySelector('.x').focus();onSeen(id)};
 const wireHi=()=>{const f=$('hiForm');if(!f||f.dataset.w)return;f.dataset.w=1;const st=$('hiStatus');
  f.addEventListener('submit',async e=>{e.preventDefault();const msg=$('hiMsg').value.trim(),from=$('hiFrom').value.trim();if(!msg){st.textContent='Write a little something first.';return}
   const fallback=()=>{const body=msg+(from?'\n\n'+from:'');st.innerHTML='';st.append('Notes are not saved for your account here, so copy it and email ');const a=document.createElement('a');a.href='mailto:'+CONTACT.email+'?subject=Hi%20Adam&body='+encodeURIComponent(body);a.textContent=CONTACT.email;st.append(a,'. ');const b=document.createElement('button');b.type='button';b.className='dl';b.style.cssText='font-size:15px;min-height:36px;padding:0 12px;margin-top:6px';b.textContent='Copy note';b.onclick=async()=>{try{await navigator.clipboard.writeText(body);b.textContent='Copied!'}catch(_){b.textContent='Select and copy it above'}};st.append(b)};
@@ -147,7 +157,7 @@ const close=()=>{card.classList.remove('open');text.classList.remove('open');if(
 document.querySelectorAll('.x').forEach(b=>b.addEventListener('click',close));
 [card,text].forEach(d=>d.addEventListener('click',e=>{if(e.target===d)close()}));
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-$('textB').innerHTML=CHAPTERS.map((ch,i)=>`<section><p class="k">${esc(ch[1])}</p>${i===5?`<div class="thumbs">${[...PHOTOS,ME].map(([f,c])=>`<img src="photos/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy">`).join('')}</div>`:''}${Object.values(CARDS).filter(c=>c.s===i).map(c=>`<h3>${esc(c.t)}</h3><p class="k">${esc(c.k)}</p>${bodyHTML(c)}`).join('')}</section>`).join('');
+$('textB').innerHTML=CHAPTERS.map((ch,i)=>`<section><p class="k">${esc(ch[1])}</p>${i===6?`<div class="thumbs">${[...PHOTOS,ME].map(([f,c])=>`<img src="photos/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy">`).join('')}</div>`:''}${Object.values(CARDS).filter(c=>c.s===i).map(c=>`<h3>${esc(c.t)}</h3><p class="k">${esc(c.k)}</p>${bodyHTML(c,false)}`).join('')}</section>`).join('');
 {let blob=null,dlApi=null;fetch('resume.pdf').then(r=>r.ok?r.blob():null).then(b=>{blob=b}).catch(()=>{});
  (async()=>{try{if(window.claude&&claude.use)dlApi=await claude.use('downloads')}catch(e){dlApi=null}})();
  const msg=$('dlMsg');
@@ -172,7 +182,7 @@ try{if(typeof THREE!=='undefined'){renderer=new THREE.WebGLRenderer({canvas:$('c
 if(!renderer){$('c').style.display='none';$('spacer').style.height='0';$('cap').style.display='none';$('head').style.display='none';$('crumbs').style.display='none';$('loading').classList.add('done');text.classList.add('open')}
 else{
 const fontsReady=Promise.race([Promise.all([document.fonts.load('40px "Caveat"'),document.fonts.load('20px "Patrick Hand"')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
-const imgsReady=Promise.all([...PHOTOS,ME].map(([f])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[f]=im;r()};im.onerror=r;im.src=`photos/${f}.jpg`})));
+const imgsReady=Promise.all([...PHOTOS,ME].map(([f])=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[f]=im;r()};im.onerror=r;im.src=`photos/${f}.jpg`})).concat(['mvm','kata','gallery','ice'].map(f=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG['pj_'+f]=im;r()};im.onerror=r;im.src=`projects/${f}.jpg`}))));
 Promise.race([Promise.all([fontsReady,imgsReady]),new Promise(r=>setTimeout(r,6000))]).then(build);
 }
 
@@ -220,8 +230,8 @@ const flat=(w,d,fn,x,z,o={})=>{const a=drawArt(w,d,fn,{cut:false,pad:0,res:o.res
 
 // ---------- notebook paper ----------
 const paperTex=(rep)=>{const c=cnv(512,512),x=c.getContext('2d');x.fillStyle='#fbf6ea';x.fillRect(0,0,512,512);for(let i=0;i<1800;i++){const v=230+Math.random()*20|0;x.fillStyle=`rgba(${v-30},${v-40},${v-60},.06)`;x.fillRect(Math.random()*512,Math.random()*512,2,2)}x.strokeStyle='#cfdcea';x.lineWidth=3;for(let y=32;y<512;y+=64){x.beginPath();x.moveTo(0,y);x.lineTo(512,y);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1]);t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t};
-let GP,BP;{const gp=new THREE.Mesh(new THREE.PlaneGeometry(420,80),new THREE.MeshBasicMaterial({map:paperTex([105,20]),depthWrite:false,depthTest:false}));gp.rotation.x=-Math.PI/2;gp.position.set(70,0,-20);gp.renderOrder=-10000;scene.add(gp);
- const bp=new THREE.Mesh(new THREE.PlaneGeometry(420,70),new THREE.MeshBasicMaterial({map:paperTex([105,17.5]),depthWrite:false,depthTest:false}));bp.position.set(70,30,-60);bp.renderOrder=-9000;scene.add(bp);
+let GP,BP;{const gp=new THREE.Mesh(new THREE.PlaneGeometry(446,80),new THREE.MeshBasicMaterial({map:paperTex([111.5,20]),depthWrite:false,depthTest:false}));gp.rotation.x=-Math.PI/2;gp.position.set(83,0,-20);gp.renderOrder=-10000;scene.add(gp);
+ const bp=new THREE.Mesh(new THREE.PlaneGeometry(446,70),new THREE.MeshBasicMaterial({map:paperTex([111.5,17.5]),depthWrite:false,depthTest:false}));bp.position.set(83,30,-60);bp.renderOrder=-9000;scene.add(bp);
  const margin=new THREE.Mesh(new THREE.PlaneGeometry(.35,70),new THREE.MeshBasicMaterial({color:0xeaa5a0,depthWrite:false,depthTest:false}));margin.position.set(-30,30,-59.9);margin.renderOrder=-8999;scene.add(margin);GP=gp;BP=bp}
 
 // ---------- reusable drawings ----------
@@ -343,7 +353,7 @@ const stairs2=spr(2.2,1.3,P=>{const st=[[-1,0]];for(let i=0;i<5;i++){st.push([-1
 const planeSh=shadow(7);
 for(let x=61;x<84;x+=12)flat(12,22,P=>{P.rect(-6,0,12,22,'#a8d0ec',{ink:false,hc:'rgba(74,134,197,.18)'});for(let i=0;i<26;i++){const wx=-5.4+(i%6)*2.1+(Math.floor(i/6)%2)*1,wy=1+Math.floor(i/6)*4.6;P.arc(wx,wy,.35,.2,Math.PI-.2,{lw:.045,color:'#3a6fa0'})}},x+6,-6,{res:40});
 const clouds=[];for(let i=0;i<16;i++){const w=2+Math.random()*2.5;const c=spr(w,w*.5,D.cloud(w,w*.5),56+i*1.8+Math.random(),4+Math.random()*9,-7+Math.random()*7);c.userData.x=c.position.x;clouds.push(c)}
-for(let i=0;i<10;i++){const w=2.4+Math.random()*2;spr(w,w*.5,D.cloud(w,w*.5),-14+i*17+Math.random()*5,9+Math.random()*3,-12)}
+for(let i=0;i<12;i++){const w=2.4+Math.random()*2;spr(w,w*.5,D.cloud(w,w*.5),-14+i*17+Math.random()*5,9+Math.random()*3,-12)}
 spr(6,2,P=>{const pts=[];for(let i=0;i<=20;i++){const t=i/20;pts.push([-2.8+t*5.6,.4+Math.sin(t*Math.PI)*1.2])}for(let i=0;i<20;i+=2)P.line([pts[i],pts[i+1]],{lw:.05,color:C.red});P.text('KUL',-2.7,0,.45,{font:'p',halo:1});P.text('BOS',2.7,0,.45,{font:'p',halo:1})},70,12.2,-5,{cut:false}).renderOrder=1500;
 
 // ---------- 4. Boston ----------
@@ -378,30 +388,46 @@ office(121.5,-3,3.4,5.6,C.orange,'#7a4a33','Nudge Malaysia','nudge');office(130.
 [[118,-1.3],[134,-1.6],[125.5,-6]].forEach(([x,z])=>spr(3.4,4.6,D.palm,x,0,z));
 const car=spr(2.2,1.2,P=>{P.poly([[-1,.25],[1,.25],[1,.65],[.55,.68],[.3,1.05],[-.6,1.05],[-.85,.68],[-1,.65]],C.red);P.poly([[-.5,.72],[.25,.72],[.15,.98],[-.4,.98]],C.lblue,{lw:.03});P.rect(-1,.45,2,.08,C.white,{lw:.015,hatch:false});P.ell(-.55,.25,.22,.22,'#3a3430');P.ell(.55,.25,.22,.22,'#3a3430')},118,0,1.3);
 
-// ---------- 6. say hi ----------
-hillRow(200,-10,26,4,'#b9dca0');
-spr(.6,5.4,P=>P.rect(-.13,0,.26,5.2,C.brown),199.3,0,-1);
-const arrow=(y,w,c,dir,id,txt,tc)=>clk(spr(w+.8,.9,P=>{const p=dir>0?[[-w/2,0],[w/2,0],[w/2+.4,.35],[w/2,.7],[-w/2,.7]]:[[w/2,0],[-w/2,0],[-w/2-.4,.35],[-w/2,.7],[w/2,.7]];P.poly(p,c);P.text(txt,0,.18,.48,{font:'p',color:tc})},199.3+dir*w/2,y,-.9),id,.4,dir*(w/2+.9));
+// ---------- 6. my projects: a pasar malam ----------
+for(let x=146;x<164;x+=9)flat(9,1.9,P=>{P.rect(-4.5,0,9,1.9,'#d9c7b0',{ink:false,hc:'rgba(43,36,32,.08)'});P.line([[-4.5,1.85],[4.5,1.85]],{lw:.05});P.line([[-4.5,.05],[4.5,.05]],{lw:.05})},x+4.5,1.3,{ro:1});
+// each stall: striped awning, the project's screenshot on the back wall, its goods on the counter
+const stall=(x,c,name,id,goods)=>clk(spr(4.8,5.2,P=>{
+ [-2.05,1.93].forEach(px=>P.rect(px,0,.12,3.9,C.brown,{lw:.03}));
+ P.rect(-1.9,1.35,3.8,2.45,C.cream,{lw:.035});P.photo(IMG['pj_'+id],-1.6,1.5,3.2,2.13);P.rect(-1.6,1.5,3.2,2.13,null,{lw:.035});
+ P.rect(-2.2,1.12,4.4,.16,C.wood,{lw:.035});P.poly([[-2.1,0],[2.1,0],[2.15,1.12],[-2.15,1.12]],c);P.rect(-1.75,.25,3.5,.62,C.white,{lw:.03,hatch:false});P.text(name,0,.41,.44,{font:'p'});
+ for(let i=0;i<8;i++){const a=-2.4+i*.6,f=i%2?C.white:c,t=v=>v*.86;P.poly([[a,3.75],[a+.15,3.58],[a+.45,3.58],[a+.6,3.75],[t(a+.6),4.55],[t(a),4.55]],f,{lw:.03,hatch:!(i%2)})}
+ P.line([[-2.06,4.57],[2.06,4.57]],{lw:.06});goods(P)},x,0,-2.2),id,5.3);
+stall(144.6,C.green,'Model vs Me','mvm',P=>{P.ell(-1.85,1.5,.22,.22,C.white,{lw:.03,hatch:false});P.poly([[-1.91,1.56],[-1.79,1.56],[-1.75,1.46],[-1.85,1.39],[-1.95,1.46]],INK,{lw:.01});[[1.5,.25],[1.7,.42],[1.9,.62]].forEach(([x,h])=>P.rect(x,1.28,.16,h,C.red,{lw:.025,hatch:false}))});
+stall(150,C.yel,'Kata','kata',P=>{[['字',-1.95,C.pink],['ñ',1.5,C.lblue]].forEach(([t,x,c])=>{P.rect(x,1.28,.46,.46,c,{lw:.03,hatch:false});P.text(t,x+.23,1.4,.32,{font:'p'})})});
+stall(155.4,C.blue,'Adam Gallery','gallery',P=>{P.rect(1.35,1.28,.72,.44,'#3a3430',{lw:.03,hatch:false});P.rect(1.5,1.72,.22,.1,'#3a3430',{lw:.025,hatch:false});P.ell(1.71,1.5,.16,.16,C.lblue,{lw:.03,hatch:false})});
+stall(160.8,C.red,'Miracle on Ice','ice',P=>{P.line([[1.95,2.5],[1.6,1.34],[1.2,1.34]],{lw:.09,color:C.wood});P.ell(-1.8,1.36,.24,.09,INK,{lw:.02,hatch:false})});
+// strings of bulbs over the stalls
+for(let k=0;k<4;k++)spr(5.4,1.1,P=>{const y=t=>.85-Math.sin(t*Math.PI)*.45,pts=[];for(let i=0;i<=12;i++)pts.push([-2.7+i*.45,y(i/12)]);P.line(pts,{lw:.03,amt:.01});for(let i=1;i<12;i+=2)P.ell(-2.7+i*.45,y(i/12)-.14,.11,.13,[C.yel,C.orange,C.pink][i%3],{lw:.025,hatch:false})},144.6+k*5.4,5.75,-2.4,{cut:false,pad:.1});
+
+// ---------- 7. say hi ----------
+hillRow(226,-10,26,4,'#b9dca0');
+spr(.6,5.4,P=>P.rect(-.13,0,.26,5.2,C.brown),225.3,0,-1);
+const arrow=(y,w,c,dir,id,txt,tc)=>clk(spr(w+.8,.9,P=>{const p=dir>0?[[-w/2,0],[w/2,0],[w/2+.4,.35],[w/2,.7],[-w/2,.7]]:[[w/2,0],[-w/2,0],[-w/2-.4,.35],[-w/2,.7],[w/2,.7]];P.poly(p,c);P.text(txt,0,.18,.48,{font:'p',color:tc})},225.3+dir*w/2,y,-.9),id,.4,dir*(w/2+.9));
 arrow(4.4,2.4,C.green,1,'next','What\'s next',C.white);arrow(3.5,2,C.red,1,'hi','Contact',C.white);arrow(2.6,1.9,C.blue,1,'skills','Skills',C.white);arrow(1.7,2.1,C.yel,1,'interests','Interests',INK);
 
-[[192,-1.5],[205,-2.5]].forEach(([x,z])=>spr(3,3.3,D.tree(C.green),x,0,z));
+[[218,-1.5],[231,-2.5]].forEach(([x,z])=>spr(3,3.3,D.tree(C.green),x,0,z));
 
-// ---------- 6. photos on a clothesline ----------
-hillRow(150,-10,30,4.5,'#b9dca0');hillRow(175,-10.5,30,4,'#a6d18e');[[139.5,-2],[185.5,-2.4]].forEach(([x,z])=>spr(3,3.3,D.tree(C.dgreen),x,0,z));
+// ---------- 8. photos on a clothesline ----------
+hillRow(176,-10,30,4.5,'#b9dca0');hillRow(201,-10.5,30,4,'#a6d18e');[[165.5,-2],[211.5,-2.4]].forEach(([x,z])=>spr(3,3.3,D.tree(C.dgreen),x,0,z));
 const polaroid=(f,cap,w,h)=>P=>{P.rect(-w/2,0,w,h,C.white,{hatch:false,lw:.035});P.photo(IMG[f],-w/2+.14,.62,w-.28,h-.76);P.rect(-w/2+.14,.62,w-.28,h-.76,null,{lw:.02});P.text(cap,0,.2,.26,{font:'p'});P.rect(-.32,h-.12,.64,.26,'rgba(246,196,69,.75)',{ink:false,hatch:false})};
-const lineY=x=>{const seg=((x-141)/14.333)%1;return 5.3-Math.sin(seg*Math.PI)*.55};
-const posts=[141,155.33,169.67,184];const LIFT=[],POSTM=posts.map(x=>spr(.6,5.6,P=>{P.rect(-.1,0,.2,5.4,C.brown);P.ell(0,5.4,.16,.16,C.brown,{lw:.03})},x,0,-2.2,{noPop:1}));
-{const pts=[];for(let i=0;i<=90;i++){const x=141+i/90*43;pts.push(new THREE.Vector3(x,lineY(x),-2.1))}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2b2420,depthTest:false,transparent:true}));l.renderOrder=-200;scene.add(l);LIFT.push(l)}
-const polas=PHOTOS.map(([f,,cap],i)=>{const land=IMG[f]&&IMG[f].width<IMG[f].height?0:1;const w=land?2.5:2.05,h=land?2.35:2.75;const x=142.4+i*2.85;const m=spr(w,h,polaroid(f,cap,w,h),x,0,-2,{pad:.2});m.geometry.translate(0,-h,0);m.position.y=lineY(x)+.05;m.userData.photo=i;m.userData.sw=Math.random()*6;clickables.push(m);
+const lineY=x=>{const seg=((x-167)/14.333)%1;return 5.3-Math.sin(seg*Math.PI)*.55};
+const posts=[167,181.33,195.67,210];const LIFT=[],POSTM=posts.map(x=>spr(.6,5.6,P=>{P.rect(-.1,0,.2,5.4,C.brown);P.ell(0,5.4,.16,.16,C.brown,{lw:.03})},x,0,-2.2,{noPop:1}));
+{const pts=[];for(let i=0;i<=90;i++){const x=167+i/90*43;pts.push(new THREE.Vector3(x,lineY(x),-2.1))}const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2b2420,depthTest:false,transparent:true}));l.renderOrder=-200;scene.add(l);LIFT.push(l)}
+const polas=PHOTOS.map(([f,,cap],i)=>{const land=IMG[f]&&IMG[f].width<IMG[f].height?0:1;const w=land?2.5:2.05,h=land?2.35:2.75;const x=168.4+i*2.85;const m=spr(w,h,polaroid(f,cap,w,h),x,0,-2,{pad:.2});m.geometry.translate(0,-h,0);m.position.y=lineY(x)+.05;m.userData.photo=i;m.userData.sw=Math.random()*6;clickables.push(m);
  LIFT.push(m,spr(.3,.5,P=>{P.rect(-.07,0,.14,.45,C.wood,{lw:.025})},x,lineY(x)-.25,-1.95,{pad:.08}));return m});
-{const st=spr(.8,.8,D.star,141.6,5.9,-1.7,{pad:.15});st.userData.y=st.position.y;stars.photosHint=st;LIFT.push(st)}
+{const st=spr(.8,.8,D.star,167.6,5.9,-1.7,{pad:.15});st.userData.y=st.position.y;stars.photosHint=st;LIFT.push(st)}
 LIFT.forEach(o=>{o.userData.by=o.position.y});const setLift=up=>{LIFT.forEach(o=>{o.position.y=o.userData.by+up;if(o.userData.y!==undefined&&o.userData.base===undefined)o.userData.base=o.userData.y;if(o.userData.base!==undefined)o.userData.y=o.userData.base+up});POSTM.forEach(m=>m.scale.y=(5.4+up)/5.4)};
 const me=spr(2.5,3.1,polaroid(ME[0],ME[1],2.5,3.1),0,0,1,{noPop:1,pad:.2});me.visible=false;me.userData.photo=-1;clickables.push(me);me.renderOrder=950;
 
 // ---------- story beats + weather ----------
 const PENC='#6f655c';
 const doodle=(txt,x,y,z,ax,ay)=>{const m=spr(Math.max(2.4,txt.length*.24),1.2,P=>{P.text(txt,0,.55,.42,{color:PENC,halo:1});if(ax!==undefined){P.line([[ax*.35,.38],[ax*.7,.1+ay*.2],[ax,ay*.4]],{lw:.035,color:PENC});P.line([[ax-.14*Math.sign(ax||1),ay*.4+.12],[ax,ay*.4],[ax-.02,ay*.4+.16]],{lw:.035,color:PENC})}},x,y,z,{cut:false});m.renderOrder=1500;return m};
-doodle('where KERIS started',8.6,5.4,-1.4,-1.6,-1.1);doodle('2 years of A-Levels',39.6,5.2,-2,-1.4,-1.2);doodle('so. much. snow.',86.5,5.2,-1);doodle("Dean's List every semester",102.6,5.6,-1.5,-1.6,-1);doodle('2 summers, 2 internships',118.3,6.6,-2);doodle('all shot by me',143.6,7.4,-1.6,-1.2,-1.2);
+doodle('where KERIS started',8.6,5.4,-1.4,-1.6,-1.1);doodle('2 years of A-Levels',39.6,5.2,-2,-1.4,-1.2);doodle('so. much. snow.',86.5,5.2,-1);doodle("Dean's List every semester",102.6,5.6,-1.5,-1.6,-1);doodle('2 summers, 2 internships',118.3,6.6,-2);doodle('all shot by me',169.6,7.4,-1.6,-1.2,-1.2);
 // monsoon rain
 const rainTex=(()=>{const c=cnv(16,64),x=c.getContext('2d');x.strokeStyle='#5f86a8';x.lineWidth=3;x.lineCap='round';x.beginPath();x.moveTo(10,6);x.lineTo(6,58);x.stroke();return new THREE.CanvasTexture(c)})();
 const rainG=new THREE.BufferGeometry();{const p=[];for(let i=0;i<420;i++)p.push(12+Math.random()*16,Math.random()*11,-5+Math.random()*10);rainG.setAttribute('position',new THREE.Float32BufferAttribute(p,3))}
@@ -455,7 +481,7 @@ const curL=curtain(1),curR=curtain(-1);
 const valance=spr(22,1.6,P=>{const pts=[[-11,1.6],[11,1.6]];for(let i=22;i>=0;i--)pts.push([-11+i,i%2?.2:.55]);P.poly(pts,'#a02a22');P.line([[-11,.45],[11,.45]],{lw:.06,color:GOLD})},0,0,6.1,{noPop:1});
 [curL,curR,valance].forEach(m=>{m.visible=false;m.renderOrder=900});
 let GPtint=new THREE.Color(),tintC=new THREE.Color(),tintD=new THREE.Color();
-const TINT=[[-8,'#ffdcbc'],[10,'#fff4e2'],[15.5,'#e4e2dc'],[25,'#e8ebe8'],[29,'#fffaf0'],[46,'#fff3df'],[57,'#f6d9c4'],[64,'#b9c5e6'],[77,'#c2cce8'],[82,'#e3e9f3'],[86,'#e3e6eb'],[108.6,'#e3e6eb'],[109.8,'#b2bddb'],[112.2,'#b2bddb'],[114.2,'#ffe2b8'],[135,'#ffdfb4'],[140,'#fff1dc'],[150,'#ffe0c0'],[160,'#ffe6c8'],[175,'#fff0dc'],[184,'#ffe6c8'],[191,'#ffd8c0'],[199,'#f6c9b6']];
+const TINT=[[-8,'#ffdcbc'],[10,'#fff4e2'],[15.5,'#e4e2dc'],[25,'#e8ebe8'],[29,'#fffaf0'],[46,'#fff3df'],[57,'#f6d9c4'],[64,'#b9c5e6'],[77,'#c2cce8'],[82,'#e3e9f3'],[86,'#e3e6eb'],[108.6,'#e3e6eb'],[109.8,'#b2bddb'],[112.2,'#b2bddb'],[114.2,'#ffe2b8'],[135,'#ffdfb4'],[142,'#dcc6df'],[160,'#dcc6df'],[166,'#fff1dc'],[176,'#ffe0c0'],[186,'#ffe6c8'],[201,'#fff0dc'],[210,'#ffe6c8'],[217,'#ffd8c0'],[225,'#f6c9b6']];
 const tintAt=X=>{let i=0;while(i<TINT.length-2&&X>TINT[i+1][0])i++;const[a,ca]=TINT[i],[b,cb]=TINT[i+1];const f=Math.min(1,Math.max(0,(X-a)/(b-a)));return tintC.set(ca).lerp(tintD.set(cb),f)};
 const pointer={x:0,y:0,on:false};
 addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.on=true});addEventListener('pointerdown',e=>{pointer.x=e.clientX;pointer.y=e.clientY;pointer.on=true});
@@ -478,7 +504,7 @@ const state=X=>{
  if(X<84.6)return{m:'enter',v:'cold',x:PLANE1+DOOR,y:1.12,k:(X-84)/.6};
  if(X<86)return{m:'walk',v:'cold',x:lerp(PLANE1+DOOR,PLANE1+DOOR+2.1,(X-84.6)/1.4),y:lerp(1.12,0,(X-84.6)/1.4)};
  if(X<88.6)return{m:'shiver',v:X<88?'cold':'winter',x:PLANE1+DOOR+2.1,y:0,puff:X>87.2?(X-87.2)/1.4:0};
- const x=Math.min(197,PLANE1+DOOR+2.1+(X-88.6));
+ const x=Math.min(223,PLANE1+DOOR+2.1+(X-88.6));
  if(X<113)return{m:'walk',v:'winter',x,y:0};
  if(X<114.6)return{m:'shiver',v:X<113.8?'winter':'summer',x,y:0,puff:(X-113)/1.6,still:1};
  return{m:'walk',v:'summer',x,y:0}};
@@ -522,8 +548,8 @@ const frame=()=>{const time=clock.getElapsedTime();const tgt=XMIN+Math.min(1,Mat
   let aF2=aF,aB2=aB,sw2=sw,bob2=bob;
   if(X>88.9&&X<91.4){const f=Math.sin(Math.min(1,(X-88.9)/2.5)*Math.PI);aF2=aF*(1-f)+2.75*f;sw2=-.04*f}
   if(X>100.5&&X<102.3){const f=Math.sin((X-100.5)/1.8*Math.PI);sw2=.55*f;aF2=2.4*f+aF*(1-f);aB2=2*f;bob2=.15*f}
-  if(X>194){const f=Math.min(1,(X-194)/2.2);const e=f*f*(3-2*f);sw2=-.5*e;aF2=-.1*e+aF*(1-e);aB2=.1*e+aB*(1-e)}
-  if(idleT>.6&&pointer.on&&S.m==='walk'&&X<194&&!(X>100.5&&X<102.3)){ray.setFromCamera(ptr.set(pointer.x/W*2-1,-(pointer.y/H)*2+1),camera);if(ray.ray.intersectPlane(plZ,pHit)){const dx=pHit.x-(S.x+.24),dy=pHit.y-(1.25+S.y+1.55);armAim+=(Math.max(-.6,Math.min(2.9,Math.atan2(dx,-dy)))-armAim)*.15;aF2=armAim;sw2=Math.max(-.08,Math.min(.08,dx*.02))}}else armAim=aF2;
+  if(X>220){const f=Math.min(1,(X-220)/2.2);const e=f*f*(3-2*f);sw2=-.5*e;aF2=-.1*e+aF*(1-e);aB2=.1*e+aB*(1-e)}
+  if(idleT>.6&&pointer.on&&S.m==='walk'&&X<220&&!(X>100.5&&X<102.3)){ray.setFromCamera(ptr.set(pointer.x/W*2-1,-(pointer.y/H)*2+1),camera);if(ray.ray.intersectPlane(plZ,pHit)){const dx=pHit.x-(S.x+.24),dy=pHit.y-(1.25+S.y+1.55);armAim+=(Math.max(-.6,Math.min(2.9,Math.atan2(dx,-dy)))-armAim)*.15;aF2=armAim;sw2=Math.max(-.08,Math.min(.08,dx*.02))}}else armAim=aF2;
   const wet=X>15.5&&X<25;if(wet){aF2=.72;aB2=walking?-.1-Math.sin(wt)*.25:-.1;sw2=sw*.4}
   placePup(S.x+sh,1.25+S.y+bob2,S.m==='enter'?2.85:3.6,Math.max(.01,k),S.m==='enter'?270:360,aF2,aB2,sw2);
   umbrella.visible=wet;if(wet){pw.copy(HAND);armF.localToWorld(pw);umbrella.scale.setScalar(1.7);umbrella.rotation.z=.36+(reduce?0:Math.sin(time*2.5)*.02);umbrella.position.set(pw.x-.02,pw.y-.12,3.7);umbrella.renderOrder=361}
@@ -548,17 +574,17 @@ const frame=()=>{const time=clock.getElapsedTime();const tgt=XMIN+Math.min(1,Mat
  if(!reduce){winds.forEach(m=>{const t=(time*.9+m.userData.ph)%8;m.position.x=m.userData.bx+t*2.4;m.material.opacity=Math.max(0,Math.sin(t/8*Math.PI))*.9});
   shims.forEach(m=>{const t=(time*.6+m.userData.ph)%3;m.position.y=.3+t*.5;m.material.opacity=Math.sin(t/3*Math.PI)*.8})}
  if(!reduce)polas.forEach(m=>{m.rotation.z=Math.sin(time*1.3+m.userData.sw)*.05});
- {const on=X>195.2&&X<197.9;me.visible=on;if(on){const f=Math.min(1,(X-195.2)/1.6),e=1-Math.pow(1-f,3),mob=W/H<1;me.position.set(camX+(mob?-1.9:-5.1),(mob?5.6:2.4)+(1-e)*7,1);me.rotation.z=(1-e)*.6-.08}}
+ {const on=X>221.2&&X<223.9;me.visible=on;if(on){const f=Math.min(1,(X-221.2)/1.6),e=1-Math.pow(1-f,3),mob=W/H<1;me.position.set(camX+(mob?-1.9:-5.1),(mob?5.6:2.4)+(1-e)*7,1);me.rotation.z=(1-e)*.6-.08}}
  {const f=Math.min(1,Math.max(0,(X-1.2)/4.5));ball.position.set(3.5+f*5,0,-3.2+f*10.5);ball.rotation.z=-f*14;ball.renderOrder=Math.round(ball.position.z*100);ball.visible=f<1}
  honk.visible=!reduce&&(time%3)<.8;honk.position.set(car.position.x+.6,1.5,1.6);
  if(eggT.kite!==undefined){const f=(time-eggT.kite)/.9;if(f<1)kite.rotation.z+=Math.PI*2*(f*f*(3-2*f));}
  {const f=eggT.plane!==undefined?(time-eggT.plane)/1.1:1;planeArt.scale.y=f<1?Math.cos(f*Math.PI*2):1;face.scale.y=planeArt.scale.y}
  if(eggT.songkok!==undefined){const f=Math.min(1,(time-eggT.songkok)/.4);songkok.scale.setScalar(.3+.7*f+Math.sin(f*Math.PI)*.3)}
  {const tc=tintAt(X);BP.material.color.copy(tc);scene.background.copy(tc).multiply(GPtint.set('#fbf6ea'));GP.material.color.set('#ffffff').lerp(tc,.55)}
- {const on=X>193;[curL,curR,valance].forEach(m=>m.visible=on);if(on){const cf0=Math.min(1,(X-193)/3),cf=cf0*cf0*(3-2*cf0);const hw=Math.tan(camera.fov*Math.PI/360)*(camera.position.z-6)*camera.aspect;
+ {const on=X>219;[curL,curR,valance].forEach(m=>m.visible=on);if(!on)$('endBox').classList.remove('on');else{const cf0=Math.min(1,(X-219)/3),cf=cf0*cf0*(3-2*cf0);const hw=Math.tan(camera.fov*Math.PI/360)*(camera.position.z-6)*camera.aspect;
   ray.setFromCamera(ptr.set(0,1),camera);const vp=new THREE.Plane(new THREE.Vector3(0,0,1),-6.1);let topY=12;if(ray.ray.intersectPlane(vp,pHit))topY=pHit.y;
   const vs=Math.max(hw/9,.25);valance.scale.set(vs,vs,1);valance.position.set(camX,topY-1.6*vs+(1-cf)*2,6.1);
-  const close=Math.min(1,Math.max(0,(X-197.2)/2.4)),cl=close*close*(3-2*close);const sc=Math.max(hw/6,(topY+1)/14),cw=3*sc,inner=hw*(W/H<1?.96:.8)*(1-cl)-.05*cl;$('endBox').classList.toggle('on',close>.97);if(close>.5)head.classList.remove('on');curL.scale.set(sc,sc,1);curR.scale.set(sc,sc,1);
+  const close=Math.min(1,Math.max(0,(X-223.2)/2.4)),cl=close*close*(3-2*close);const sc=Math.max(hw/6,(topY+1)/14),cw=3*sc,inner=hw*(W/H<1?.96:.8)*(1-cl)-.05*cl;$('endBox').classList.toggle('on',close>.97);if(close>.5)head.classList.remove('on');curL.scale.set(sc,sc,1);curR.scale.set(sc,sc,1);
   curL.position.set(camX-(hw+cw+.5)+cf*(hw+.5-inner),0,6);curR.position.set(camX+(hw+cw+.5)-cf*(hw+.5-inner),0,6)}}
  {const hw=Math.tan(camera.fov*Math.PI/360)*13.5*zf*camera.aspect+2;if(POP.length&&POP.every(m=>m.userData.done))POP.length=0;for(const m of POP){const u=m.userData;if(u.done)continue;if(reduce){u.done=1;continue}
   if(u.pt===undefined){if(Math.abs(m.position.x-camX)<hw-m.position.z*.5){u.pt=time}else{m.material.opacity=0;continue}}
